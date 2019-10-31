@@ -1,5 +1,12 @@
 Welcome to the Conjure wiki! Here you can find help and guides maintained by other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
+== Relevant articles
+
+ * https://oli.me.uk[Oliver Caldwell] (Conjure author)
+ ** https://oli.me.uk/repling-into-projects-with-prepl-and-propel/[REPLing into projects with prepl and Propel]
+ ** https://oli.me.uk/exploring-repl-tooling-with-prepl/[Exploring REPL tooling with socket prepl]
+ ** https://oli.me.uk/clojure-socket-prepl-cookbook/[Clojure socket prepl cookbook]
+
 == Community guides
 
  * TODO...
