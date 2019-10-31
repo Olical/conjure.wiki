@@ -1,4 +1,4 @@
-Welcome to the Conjure wiki! Here you can find help and guides maintained by other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
+Welcome to the Conjure wiki! Here you can find help and guides maintained by myself and other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
 == Relevant articles
 
@@ -7,6 +7,6 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by oth
  ** https://oli.me.uk/exploring-repl-tooling-with-prepl/[Exploring REPL tooling with socket prepl]
  ** https://oli.me.uk/clojure-socket-prepl-cookbook/[Clojure socket prepl cookbook]
 
-== Community guides
+== Guides
 
  * TODO...
