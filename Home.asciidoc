@@ -7,3 +7,5 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  ** https://oli.me.uk/repling-into-projects-with-prepl-and-propel/[REPLing into projects with prepl and Propel]
  ** https://oli.me.uk/exploring-repl-tooling-with-prepl/[Exploring REPL tooling with socket prepl]
  ** https://oli.me.uk/clojure-socket-prepl-cookbook/[Clojure socket prepl cookbook]
+ * https://blog.djy.io/conjuring-clojure-in-vim/[Dave Yarwood] (of Alda fame and all round cool person)
+ ** https://blog.djy.io/conjuring-clojure-in-vim/[Conjuring Clojure in Vim]
