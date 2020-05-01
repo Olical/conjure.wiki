@@ -1,6 +1,6 @@
 Welcome to the Conjure wiki! Here you can find help and guides maintained by myself and other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
-== Relevant posts and guides
+== Posts and guides from the https://github.com/Olical/conjure/tree/legacy-jvm[legacy-jvm] version.
 
  * https://oli.me.uk[Oliver Caldwell] (Conjure author)
  ** https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
