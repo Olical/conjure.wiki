@@ -1,4 +1,4 @@
 Welcome to the Conjure wiki! Here you can find help and guides maintained by myself and other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
  * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
- * https://github.com/Olical/conjure/wiki/Outdated-sources[Posts and guides from the legacy-jvm version]
+ * https://github.com/Olical/conjure/wiki/Outdated-sources[Outdated sources] from previous implementations of Conjure
