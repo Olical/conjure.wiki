@@ -27,7 +27,7 @@ Now start your nREPL server with the added CIDER middleware.
 
 [source,bash]
 ----
-clj -m nrepl.cmdline \-A:nrepl:cider
+clj -m nrepl.cmdline \
     --middleware "[cider.nrepl/cider-middleware]" \
     --interactive
 ----
