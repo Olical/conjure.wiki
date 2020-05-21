@@ -1,0 +1,55 @@
+> https://clojure.org/[Clojure] is a robust, practical, and fast programming language with a set of useful features that together form a simple, coherent, and powerful tool.
+
+Conjure has deep support for Clojure either in the original JVM setting or JavaScript via ClojureScript. We're focusing on regular JVM Clojure here, see other guides for specifics on ClojureScript since it has it's own nuances.
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Install the https://clojure.org/guides/getting_started[Clojure CLI tools] (my preference) or https://leiningen.org/[Leiningen].
+. Get a project set up with the CLI tools or Leingingen.
+
+== Start your nREPL + CIDER middleware
+
+=== With Clojure CLI
+
+Configure your `deps.edn` like so to acquire the appropriate dependencies.
+
+[source,edn]
+----
+{:deps
+ {org.clojure/clojure {:mvn/version "1.10.1"}
+  nrepl {:mvn/version "0.7.0"}
+  cider/cider-nrepl {:mvn/version "0.24.0"}}}
+----
+
+Now start your nREPL server with the added CIDER middleware.
+
+[source,bash]
+----
+clj -m nrepl.cmdline \-A:nrepl:cider
+    --middleware "[cider.nrepl/cider-middleware]" \
+    --interactive
+----
+
+=== With Leiningen
+
+Simply add the CIDER plugin to your `project.clj`.
+
+[source,clojure]
+----
+:plugins [[cider/cider-nrepl "0.24.0"]]
+----
+
+And start your REPL which will automatically start nREPL + CIDER.
+
+[source,bash]
+----
+lein repl
+----
+
+== Start editing!
+
+Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a file providing the `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
