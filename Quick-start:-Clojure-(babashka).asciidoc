@@ -1,0 +1,25 @@
+> https://github.com/borkdude/babashka[Babashka] - A https://clojure.org/[Clojure] babushka for the grey areas of Bash (native fast-starting Clojure scripting environment)
+
+Conjure supports Babashka evaluation over the native nREPL support via the Clojure client. Some parts of Conjure's Clojure support won't work with it since it's not Clojure on the JVM but it's good enough!
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Install https://github.com/borkdude/babashka#installation[babashka].
+
+== Start with an nREPL server
+
+Starting a `bb` nREPL server is as simple as providing a command line argument. It won't pick a port for you or spit it out into a `.nrepl-port` file for Conjure to hook into automatically though. We can use the following to pick a port and place it in a file for Conjure to read.
+
+[source,bash]
+----
+echo "5678" > .nrepl-port
+bb --nrepl-server 5678
+----
+
+== Open and edit!
+
+You should now be able to open a babashka script (regular Clojure files really!) and evaluate as you normally would. You even get completions!
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
