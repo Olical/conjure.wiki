@@ -1,5 +1,6 @@
 Welcome to the Conjure wiki! Here you can find help and guides maintained by myself and other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
+ * https://github.com/Olical/conjure/wiki/Frequently-asked-questions[Frequently asked questions]
  * Quick start guides
  ** https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure]
  ** https://github.com/Olical/conjure/wiki/Quick-start:-Clojure-(babashka)[Clojure (babashka)]
