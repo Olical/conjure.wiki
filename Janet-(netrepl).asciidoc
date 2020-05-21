@@ -1,0 +1,25 @@
+> https://janet-lang.org/[Janet] is a functional and imperative programming language. It runs on Windows, Linux, macOS, BSDs, and should run on other systems with some porting. The entire language (core library, interpreter, compiler, assembler, PEG) is less than 1MB. You can also add Janet scripting to an application by embedding a single C file and two headers. 
+
+Conjure supports Janet evaluations over a https://github.com/janet-lang/spork/#networked-repl[spork/netrepl] connection. Starting a server is quick and easy, Conjure will automatically hook into the default host and port provided by the `netrepl` server.
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Install Janet (I use `brew`).
+. Install the `spork` module (`jpm install spork`)
+
+== Start the `netrepl` server
+
+Starting a Janet netrepl server from the command line is really simple. Assuming you've already installed the `spork` module we can execute this one liner to start it on the default port of `9365`.
+
+[source,bash]
+----
+janet -e "(import spork/netrepl) (netrepl/server)"
+----
+
+== Open and edit!
+
+You should now be able to open any `.janet` file and evaluate as you would normally.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-janet-netrepl` and `:ConjureSchool` (an interactive tutorial).
