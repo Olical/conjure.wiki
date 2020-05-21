@@ -1,0 +1,24 @@
+> https://fennel-lang.org/[Fennel] is a programming language that brings together the speed, simplicity, and reach of Lua with the flexibility of a lisp syntax and macro system.
+
+Conjure is written in Fennel and compiled to Lua ahead of time with https://github.com/Olical/aniseed[Aniseed]. This means you can evaluate Fennel out of the box within Neovim's internal LuaJIT support.
+
+You can use Aniseed to configure your own Neovim via https://github.com/Olical/aniseed/blob/8d008654516d335ab2bd558abef3e16e8523c1ad/doc/aniseed.txt#L160[Fennel based dotfiles] or write your own plugins in Fennel. You could even write a language client or plugin that requires Conjure's Lua modules and adds features or builds on top of them!
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Optionally install the https://github.com/Olical/aniseed#installation[Aniseed] plugin if you'd like to use a specific version for evaluations.
+
+To configure Conjure to use your chosen Aniseed version for Fennel evaluation instead of the one that comes built in you can set the following.
+
+[source,viml]
+----
+:ConjureConfig fennel.aniseed/aniseed-module-prefix "aniseed."
+----
+
+== Open and edit!
+
+You should now be able to open any `.fnl` file and evaluate as you would normally. The file should use Aniseed's module macros (https://github.com/Olical/aniseed/blob/8d008654516d335ab2bd558abef3e16e8523c1ad/doc/aniseed.txt#L184[:help aniseed-macros]) to ensure that evaluations take place within the right module context.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-fennel-aniseed` and `:ConjureSchool` (an interactive tutorial).
