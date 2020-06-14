@@ -8,4 +8,5 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  ** https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
  ** https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(Aniseed)[Fennel (Aniseed)]
  * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
+ * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
  * https://github.com/Olical/conjure/wiki/Outdated-sources[Outdated sources] from previous implementations of Conjure
