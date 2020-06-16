@@ -1,13 +1,20 @@
 Welcome to the Conjure wiki! Here you can find help and guides maintained by myself and other Conjure users, if you're doing something neat and you think other people would benefit from it feel free to document it here.
 
- * https://github.com/Olical/conjure/wiki/Frequently-asked-questions[Frequently asked questions]
- * Quick start guides
- ** https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure]
- ** https://github.com/Olical/conjure/wiki/Quick-start:-Clojure-(babashka)[Clojure (babashka)]
- ** https://github.com/Olical/conjure/wiki/Quick-start:-ClojureScript-(shadow-cljs)[ClojureScript (shadow-cljs)]
- ** https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
- ** https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(Aniseed)[Fennel (Aniseed)]
- * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
+== Quick start guides
+
+ * https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure]
+ * https://github.com/Olical/conjure/wiki/Quick-start:-Clojure-(babashka)[Clojure (babashka)]
+ * https://github.com/Olical/conjure/wiki/Quick-start:-ClojureScript-(shadow-cljs)[ClojureScript (shadow-cljs)]
+ * https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
+ * https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(Aniseed)[Fennel (Aniseed)]
+
+== External guides and posts
+
  * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
- * https://github.com/Olical/conjure/wiki/Outdated-sources[Outdated sources] from previous implementations of Conjure
  * https://github.com/jawuku/clojure/blob/master/NomadBSD_Clojure_Setup.md[NomadBSD Clojure Setup]
+ * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
+
+== Miscellaneous
+
+ * https://github.com/Olical/conjure/wiki/Frequently-asked-questions[Frequently asked questions]
+ * https://github.com/Olical/conjure/wiki/Outdated-sources[Content from previous versions]
