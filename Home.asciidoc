@@ -8,7 +8,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(Aniseed)[Fennel (Aniseed)]
 
-== External guides and posts
+== Guides, posts, recipes and tricks
 
  * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
  * https://github.com/jawuku/clojure/blob/master/NomadBSD_Clojure_Setup.md[NomadBSD Clojure Setup]
