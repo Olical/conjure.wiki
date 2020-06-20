@@ -1,11 +1,15 @@
 == The HUD window background colour makes the text unreadable, how can I change it?
 
-Since the HUD is just a regular floating window you can alter the colours with the `Pmenu` group. Conjure doesn't pick the colours for you, so some themes may use hard to read contrasts, especially when it comes to comments.
+Since the HUD is just a regular floating window you can alter the colours with the `NormalFloat` group. Conjure doesn't pick the colours for you, so some themes may use hard to read contrasts, especially when it comes to comments.
 
 [source,viml]
 ----
 :highlight NormalFloat ctermbg=<colour> guibg=<colour>
 ----
+
+____
+I used to suggest setting the `Pmenu` group but I think `NormalFloat` is more specific.
+____
 
 == Can I add another language client?
 
