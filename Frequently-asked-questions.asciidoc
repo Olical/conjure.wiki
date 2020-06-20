@@ -4,7 +4,7 @@ Since the HUD is just a regular floating window you can alter the colours with t
 
 [source,viml]
 ----
-:highlight Pmenu ctermbg=<colour> guibg=<colour>
+:highlight NormalFloat ctermbg=<colour> guibg=<colour>
 ----
 
 == Can I add another language client?
