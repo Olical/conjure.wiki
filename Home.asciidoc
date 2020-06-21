@@ -14,6 +14,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/jawuku/clojure/blob/master/NomadBSD_Clojure_Setup.md[NomadBSD Clojure Setup]
  * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
  * https://github.com/Olical/conjure/wiki/Displaying-ANSI-escape-code-colours-in-the-log-buffer[Displaying ANSI escape code colours in the log buffer]
+ * https://github.com/Olical/conjure/wiki/Using-Conjure-programatically-(API)[Using Conjure programatically (API)]
 
 == Miscellaneous
 
