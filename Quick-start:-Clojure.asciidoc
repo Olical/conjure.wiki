@@ -20,7 +20,7 @@ Configure your `deps.edn` like so to acquire the appropriate dependencies.
 {:deps
  {org.clojure/clojure {:mvn/version "1.10.1"}
   nrepl {:mvn/version "0.7.0"}
-  cider/cider-nrepl {:mvn/version "0.24.0"}}}
+  cider/cider-nrepl {:mvn/version "0.25.2"}}}
 ----
 
 Now start your nREPL server with the added CIDER middleware.
@@ -30,6 +30,15 @@ Now start your nREPL server with the added CIDER middleware.
 clj -m nrepl.cmdline \
     --middleware "[cider.nrepl/cider-middleware]" \
     --interactive
+----
+
+Alternatively, you can start the same thing without creating a `deps.edn` file with this.
+
+[source,bash]
+----
+clojure -Sdeps '{:deps {nrepl {:mvn/version "0.7.0"} cider/cider-nrepl {:mvn/version "0.25.2"}}}' \
+    -m nrepl.cmdline \
+    --middleware '["cider.nrepl/cider-middleware"]'
 ----
 
 === With Leiningen
