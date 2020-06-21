@@ -36,9 +36,10 @@ Alternatively, you can start the same thing without creating a `deps.edn` file w
 
 [source,bash]
 ----
-clojure -Sdeps '{:deps {nrepl {:mvn/version "0.7.0"} cider/cider-nrepl {:mvn/version "0.25.2"}}}' \
+clj -Sdeps '{:deps {nrepl {:mvn/version "0.7.0"} cider/cider-nrepl {:mvn/version "0.25.2"}}}' \
     -m nrepl.cmdline \
-    --middleware '["cider.nrepl/cider-middleware"]'
+    --middleware '["cider.nrepl/cider-middleware"]' \
+    --interactive
 ----
 
 === With Leiningen
