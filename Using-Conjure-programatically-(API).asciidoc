@@ -40,3 +40,44 @@ client["with-filetype"]("janet", log.append, [";; Hello, World!"])
  * `break?` will insert a break line of `-------...` to separate log entries.
  * `suppress-hud?` will avoid showing the HUD.
  * `join-first?` will join the first line of your new lines onto the current last line of the log.
+
+== Evaluating code
+
+You can evaluate arbitrary strings and get the results through a callback, it has to be a callback because almost all clients require asynchronous operations in order to evaluate. The same rules of wrapping in `with-filetype` from above apply here too.
+
+[source,lua]
+----
+local eval = require("conjure.eval")
+local client = require("conjure.client")
+
+client["with-filetype"]("fennel", eval["eval-str"], {
+  origin = "my-awesome-plugin",
+  code = "(+ 10 20)", 
+  ["passive?"] = true,
+  ["on-result"] = function (r)
+    print("RESULT:", r)
+  end
+})
+----
+
+== Cleaning up text
+
+Janet evaluations will result in text wrapped in ANSI escape codes, we can use the `conjure.text` module to clean some of these things up if required. There's a fair few useful functions in there so you should have a look at the source for yourself, but here's how we could strip ANSI escape codes.
+
+[source,lua]
+----
+local eval = require("conjure.eval")
+local client = require("conjure.client")
+local text = require("conjure.text")
+
+client["with-filetype"]("janet", eval["eval-str"], {
+  origin = "my-awesome-plugin",
+  code = "(+ 10 20)", 
+  ["passive?"] = true,
+  ["on-result"] = function (r)
+    local clean = text["strip-ansi-escape-sequences"](r)
+    print("RESULT:", r)
+    print("CLEANED:", clean)
+  end
+})
+----
