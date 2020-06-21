@@ -60,6 +60,8 @@ client["with-filetype"]("fennel", eval["eval-str"], {
 })
 ----
 
+The optional `passive?` argument is semi-experimental but it essentially prevents the log from being appended to for this evaluation. This allows your plugin to do the work silently in the background and then display whatever it needs to in it's own way. You can remove this if you'd rather see your evaluations and results show up in the log automatically.
+
 == Cleaning up text
 
 Janet evaluations will result in text wrapped in ANSI escape codes, we can use the `conjure.text` module to clean some of these things up if required. There's a fair few useful functions in there so you should have a look at the source for yourself, but here's how we could strip ANSI escape codes.
