@@ -29,10 +29,10 @@ local client = require("conjure.client")
 local log = require("conjure.log")
 
 -- Append to the log of the client for the current buffer's filetype.
-log.append({";; Hello, World!"})
+log.append({"# Hello, World!"})
 
 -- With the filetype enforced, just in case you're calling this from a callback.
-client["with-filetype"]("janet", log.append, {";; Hello, World!"})
+client["with-filetype"]("janet", log.append, {"# Hello, World!"})
 ----
 
 `append` does take a second `opts` argument but that's less important, here's a rough overview of those options.
