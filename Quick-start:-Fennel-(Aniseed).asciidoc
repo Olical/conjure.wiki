@@ -14,7 +14,7 @@ To configure Conjure to use your chosen Aniseed version for Fennel evaluation in
 
 [source,viml]
 ----
-:ConjureConfig fennel.aniseed/aniseed-module-prefix "aniseed."
+let g:conjure#client#fennel#aniseed#aniseed_module_prefix = "aniseed."
 ----
 
 == Open and edit!
