@@ -42,3 +42,9 @@ TL;DR:
  * Embracing Lua as 1st class over VimL.
  * Deep tree-sitter integration.
  * Floating windows and other neat UI innovations.
+
+== What does `(no env)` mean in the log when connecting to a Clojure nREPL?
+
+This means the REPL doesn't know which language we're in when Conjure asked it via reader conditionals, so it sends `#?(:clj :clj :cljs :cljs...)` and then uses that information to display what kind of REPL it is.
+
+Sometimes that results in a `nil` or error which usually means the nREPL is a little non-standard.
