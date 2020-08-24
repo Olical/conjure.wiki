@@ -6,7 +6,7 @@ Conjure supports Janet evaluations over a https://github.com/janet-lang/spork/#n
 
 . Install the latest https://neovim.io/[Neovim].
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. Install Janet (I use `brew`).
+. Install Janet (usually through your distribution's package manager or `brew`).
 . Install the `spork` module (`jpm install spork`)
 
 == Start the `netrepl` server
