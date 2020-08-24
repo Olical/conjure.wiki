@@ -11,7 +11,7 @@ Conjure supports Janet evaluations over a https://github.com/janet-lang/spork/#n
 
 == Start the `netrepl` server
 
-Starting a Janet netrepl server from the command line is really simple. Assuming you've already installed the `spork` module we can execute this one liner to start it on the default port of `9365`.
+Assuming you've already installed the `spork` module we can execute this one liner to start it on the default port of `9365`.
 
 [source,bash]
 ----
