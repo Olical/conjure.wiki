@@ -10,6 +10,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
 
 == Guides, posts, recipes and tricks
 
+ * https://blog.djy.io/conjuring-clojure-in-vim-2020-edition/[Conjuring Clojure in Vim: 2020 Edition]
  * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
  * https://github.com/jawuku/clojure/blob/master/NomadBSD_Clojure_Setup.md[NomadBSD Clojure Setup]
  * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Configuring figwheel-main with an nREPL server]
