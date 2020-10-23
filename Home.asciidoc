@@ -10,6 +10,9 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
 
 == Guides, posts, recipes and tricks
 
+ * Practicalli :heart:
+ ** https://practicalli.github.io/clojure/clojure-editors/editor-install-guides/neovim-conjure.html[Neovim and Conjure install guide]
+ ** https://practicalli.github.io/clojure/clojure-editors/editor-user-guides/neovim-conjure.html[Neovim and Conjure user guide]
  * https://blog.djy.io/conjuring-clojure-in-vim-2020-edition/[Conjuring Clojure in Vim: 2020 Edition]
  * https://hpointu.github.io/blog/dev/2020/09/27/neovim-aniseed-plugin.html[Neovim plugins with Fennel and Aniseed]
  * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
