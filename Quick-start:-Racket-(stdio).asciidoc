@@ -1,0 +1,18 @@
+> https://racket-lang.org/[Racket] is a general-purpose, multi-paradigm programming language based on the Scheme dialect of Lisp. It is designed to be a platform for programming language design and implementation.
+
+Conjure starts a Racket REPL within Neovim when you first open a Racket file.
+
+You should be able to evaluate files and forms as you would with other Conjure supported languages right away.
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Install Racket.
+. Ensure you have https://docs.racket-lang.org/xrepl/index.html[XREPL] by running `,?` in a `racket` REPL.
+
+== Open and edit!
+
+You should now be able to open any `.rkt` file and evaluate as you would normally.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-racket-stdio` and `:ConjureSchool` (an interactive tutorial).
