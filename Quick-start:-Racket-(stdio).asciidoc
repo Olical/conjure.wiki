@@ -8,7 +8,7 @@ You should be able to evaluate files and forms as you would with other Conjure s
 
 . Install the latest https://neovim.io/[Neovim].
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. Install Racket.
+. Install https://racket-lang.org/[Racket].
 . Ensure you have https://docs.racket-lang.org/xrepl/index.html[XREPL] by running `,?` in a `racket` REPL.
 
 == Open and edit!
