@@ -16,3 +16,7 @@ You should be able to evaluate files and forms as you would with other Conjure s
 You should now be able to open any `.rkt` file and evaluate as you would normally.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-racket-stdio` and `:ConjureSchool` (an interactive tutorial).
+
+== Changing the language
+
+If you need to use a different language or command line options with Racket you can override the `g:conjure#client#racket#stdio#command` option which defaults to `"racket"`.
