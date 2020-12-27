@@ -15,6 +15,8 @@ let g:conjure#filetype#fennel = "conjure.client.fennel.stdio"
 
 You should be able to evaluate files and forms as you would with other Conjure supported languages right away.
 
+> Warning! This is vanilla Fennel running in a regular Lua process. Unlike `conjure.client.fennel.aniseed` (the default) it does not come with Aniseed and it's module macros. You'll need to add your own standard library of choice, if you really need Aniseed's macros then we can discuss this addition in an issue. Thanks!
+
 == Prerequisites
 
 . Install the latest https://neovim.io/[Neovim].
