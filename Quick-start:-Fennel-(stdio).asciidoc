@@ -6,7 +6,11 @@ The default Fennel filetype client is `conjure.client.fennel.aniseed`, to use th
 
 [source,viml]
 ----
+" Conjure v4.10.0
 let g:conjure#filetype_client = { "fennel": "conjure.client.fennel.stdio" }
+
+" Conjure v4.11.0+
+let g:conjure#filetype#fennel = "conjure.client.fennel.stdio"
 ----
 
 You should be able to evaluate files and forms as you would with other Conjure supported languages right away.
