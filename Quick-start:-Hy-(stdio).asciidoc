@@ -1,0 +1,17 @@
+> https://docs.hylang.org/en/stable/[Hy] is a Lisp dialect that’s embedded in Python. Since Hy transforms its Lisp code into Python abstract syntax tree (AST) objects, you have the whole beautiful world of Python at your fingertips, in Lisp form.
+
+Conjure starts a Hy REPL within Neovim when you first open a Hy file.
+
+You should be able to evaluate files and forms as you would with other Conjure supported languages right away.
+
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+. Install https://docs.hylang.org/en/stable/[Hy].
+
+== Open and edit!
+
+You should now be able to open any `.hy` file and evaluate as you would normally.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-hy-stdio` and `:ConjureSchool` (an interactive tutorial).
