@@ -7,6 +7,7 @@ You should be able to evaluate files and forms as you would with other Conjure s
 == Prerequisites
 
 . Install the latest https://neovim.io/[Neovim].
+. Ensure your Neovim supports the `hy` filetype. You may need to find a plugin for this!
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
 . Install https://docs.hylang.org/en/stable/[Hy].
 
