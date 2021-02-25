@@ -5,6 +5,7 @@ Conjure supports Janet evaluations over a https://github.com/janet-lang/spork/#n
 == Prerequisites
 
 . Install the latest https://neovim.io/[Neovim].
+. Ensure your Neovim supports the `janet` filetype. You may need to find a plugin for this!
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
 . Install Janet (usually through your distribution's package manager or `brew`).
 . Install the `spork` module (`jpm install spork`)
