@@ -5,9 +5,9 @@ Conjure connects to a running Guile REPL through a socket file you must specify.
 == Prerequisites
 
 . Install the latest https://neovim.io/[Neovim].
-. Ensure your Neovim supports the `scheme` or `scheme.guile` filetype. You may need to find a plugin for this!
+. Ensure your Neovim supports the `scheme` or `scheme.guile` filetype. You may need to find a plugin for this! (https://gitlab.com/HiPhish/guile.vim[suggestion])
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. https://www.gnu.org/software/guile/[Hy].
+. https://www.gnu.org/software/guile/[Guile] - version 2.0 minimum, 3.0 or later preferred.
 
 == Start a REPL
 
