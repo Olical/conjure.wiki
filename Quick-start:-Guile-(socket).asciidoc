@@ -2,12 +2,19 @@
 
 Conjure connects to a running Guile REPL through a socket file you must specify.
 
+The default Scheme filetype client is `conjure.client.mit-scheme.stdio`, to use this client instead you must override the configuration.
+
+[source,viml]
+----
+let g:conjure#filetype#scheme = "conjure.client.guile.socket"
+----
+
 == Prerequisites
 
-. Install the latest https://neovim.io/[Neovim].
-. Ensure your Neovim supports the `scheme` or `scheme.guile` filetype. You may need to find a plugin for this! (https://gitlab.com/HiPhish/guile.vim[suggestion])
-. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. https://www.gnu.org/software/guile/[Guile] - version 2.0 minimum, 3.0 or later preferred.
+ * Install the latest https://neovim.io/[Neovim].
+ * Ensure your Neovim supports the `scheme` or `scheme.guile` filetype. You may need to find a plugin for this! (https://gitlab.com/HiPhish/guile.vim[suggestion]).
+ * Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+ * https://www.gnu.org/software/guile/[Guile] - version 2.0 minimum, 3.0 or later preferred.
 
 == Start a REPL
 
