@@ -2,6 +2,8 @@
 
 Conjure starts an MIT Scheme REPL within Neovim when you first open a Scheme file. You can change which Scheme REPL is started by adjusting the the `g:conjure#client#scheme#stdio#command` configuration, it defaults to `"mit-scheme"`.
 
+If you change the REPL to a different scheme implementation you'll probably also need to change the `g:conjure#client#scheme#stdio#prompt_pattern` accordingly. It's a http://lua-users.org/wiki/PatternsTutorial[Lua pattern] that should match the REPL prompt string that signifies the REPL is ready for more input.
+
 You should be able to evaluate files and forms as you would with other Conjure supported languages right away.
 
 == Prerequisites
