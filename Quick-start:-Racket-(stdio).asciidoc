@@ -7,9 +7,8 @@ You should be able to evaluate files and forms as you would with other Conjure s
 == Prerequisites
 
 . Install the latest https://neovim.io/[Neovim].
-. Ensure your Neovim supports the `racket` filetype. You may need to find a plugin for this!
+. Install the https://github.com/wlangstroth/vim-racket[vim-racket] plugin for `racket` filetype support.
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. Install the https://github.com/wlangstroth/vim-racket[vim-racket] plugin.
 . Install https://racket-lang.org/[Racket].
 . Ensure you have https://docs.racket-lang.org/xrepl/index.html[XREPL] by running `,?` in a `racket` REPL.
 
