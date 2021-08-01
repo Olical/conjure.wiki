@@ -17,3 +17,12 @@ You should be able to evaluate files and forms as you would with other Conjure s
 You should now be able to open any `.scm` file and evaluate as you would normally.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-scheme-stdio` and `:ConjureSchool` (an interactive tutorial).
+
+== Chicken Scheme
+
+To use the Scheme client with Chicken scheme you need to set the following command string and prompt pattern:
+
+```viml
+let g:conjure#client#scheme#stdio#command = "csi -quiet -:c"
+let g:conjure#client#scheme#stdio#prompt_pattern = "\n-#;%d-> "
+```
