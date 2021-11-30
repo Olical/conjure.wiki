@@ -26,3 +26,11 @@ To use the Scheme client with Chicken scheme you need to set the following comma
 let g:conjure#client#scheme#stdio#command = "csi -quiet -:c"
 let g:conjure#client#scheme#stdio#prompt_pattern = "\n-#;%d-> "
 ```
+
+== Chez Scheme
+To use the Scheme client with Chez Scheme you need to set the following command string and prompt pattern:
+
+```viml
+let g:conjure#client#scheme#stdio#command = "petite -q"
+let g:conjure#client#scheme#stdio#prompt_pattern = "$?"
+```
