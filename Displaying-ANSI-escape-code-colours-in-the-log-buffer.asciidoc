@@ -2,9 +2,19 @@ ____
 This is a follow up to https://github.com/Olical/conjure/issues/53[#53] and the features that were added to support the concept.
 ____
 
+# Background
+
 If your program outputs ANSI escape codes to be coloured by your terminal you may have noticed that Conjure is stripping them out automatically as they enter the log buffer. If you would like to have these codes appended to the log as is you can set `log.strip-ansi-escape-sequences-line-limit` to `0`.
 
-Now you can install an ANSI escape code highlighting plugin and configure it for your Conjure log buffer. I created a fork of a plugin to improve the behaviour for this context, you can download that from https://github.com/Olical/AnsiEsc[Olical/AnsiEsc].
+Now you can install an ANSI escape code highlighting plugin and configure it for your Conjure log buffer. There are various options for this, some of which are described below.
+
+# Baleia
+
+The plugin https://github.com/m00qek/baleia.nvim[baleia.nvim] works well, and includes https://github.com/m00qek/baleia.nvim#with-conjure[Conjure-specific instructions] in the README.
+
+# AnsiEsc
+
+Ollie created a fork of the AnsiEsc plugin to improve the behaviour for this context, you can download that from https://github.com/Olical/AnsiEsc[Olical/AnsiEsc].
 
 The original https://github.com/fedorenchik/AnsiEsc[AnsiEsc] replaces the current language highlighting with plain text + ANSI escape code highlighting, my fork overlays the ANSI codes on top of the current language in the log. This process isn't perfect but it's a step in the right direction.
 
