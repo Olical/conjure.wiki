@@ -1,0 +1,16 @@
+== Prerequisites
+
+. Install the latest https://neovim.io/[Neovim].
+. Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
+
+== Start your Swank server
+
+You can refer to https://github.com/brown/swank-client#starting-a-swank-server[swank-client] for example.
+
+Please keep in mind the port for the swank server should be consistent with the one used for swank client.
+
+== Start editing!
+
+Now open any `.lisp` file and start evaluating! You can also manually set a port for swank via `:ConjureConnect [port]`.
+
+If you're unsure how to evaluate things with Conjure, please refer to `:help conjure` and `:ConjureSchool` (an interactive tutorial).
