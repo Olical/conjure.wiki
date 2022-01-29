@@ -15,7 +15,7 @@ ros use sbcl-bin
 
 If you already know how to do this, you can roll your own way. But if you want something just works, here's a https://gist.github.com/glyh/c7bcbae7961ee52fa0c21c30a447650c[snippet] that may help you.
 
-Save the snippet as `ros_swank` in your PATH, make it executable, chdir to the root of the project you're working with, and then run `ros_swank`. If you want systems under current working directory (or in the `*local-project-directories*`) to be loaded, run `ros_swank sys1 sys2 sys3`, where sys1, sys2 and sys3 is the system you want to load.
+Save the snippet as `ros_swank` in your PATH, make it executable, chdir to the root of the project you're working with, and then run `ros_swank`. If you want systems under current working directory (or in the `\*local-project-directories\*`) to be loaded, run `ros_swank sys1 sys2 sys3`, where sys1, sys2 and sys3 is the system you want to load.
 
 == Start editing!
 
