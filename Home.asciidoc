@@ -13,7 +13,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/Olical/conjure/wiki/Quick-start:-Scheme-(stdio)[Scheme (stdio)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Guile-(socket)[Guile (socket)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Common-Lisp-(Swank)[Common Lisp (Swank)]
-
+ * https://github.com/Olical/conjure/wiki/Quick-start:-Lua-(neovim)[Lua (neovim]
 == Guides, posts, recipes and tricks
 
  * https://github.com/rafaeldelboni/nvim-fennel-lsp-conjure-as-clojure-ide[Basic config to transform your NVIM in a powerful Clojure IDE using fennel, clojure-lsp and Conjure]
