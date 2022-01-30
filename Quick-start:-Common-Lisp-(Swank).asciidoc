@@ -17,6 +17,14 @@ If you already know how to do this, you can roll your own way. But if you want s
 
 Save the snippet as `ros_swank` in your PATH, make it executable, chdir to the root of the project you're working with, and then run `ros_swank`. If you want systems under current working directory (or in the `\*local-project-directories*`) to be loaded, run `ros_swank sys1 sys2 sys3`, where sys1, sys2 and sys3 is the system you want to load.
 
+=== Simple SBCL snippet
+
+If you are just using sbcl and want to get started quickly with swank, run this in a separate terminal (assuming you have quicklisp installed). This will use the default `4005` port.
+
+```sh
+sbcl --eval '(load #P"~/.quicklisp/setup.lisp")' --eval '(ql:quickload :swank)'  --eval '(swank:create-server :dont-close t)'
+```
+
 == Start editing!
 
 Now open any `.lisp` file and start evaluating! You can also manually set a port for swank via `:ConjureConnect [port]`.
