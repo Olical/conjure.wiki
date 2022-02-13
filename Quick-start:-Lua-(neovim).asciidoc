@@ -7,7 +7,7 @@
 . Run `:TSInstall lua` to install parser for Lua. 
 . (Optional) Install the https://github.com/nvim-treesitter/nvim-treesitter-textobjects[nvim-treesitter-textobjects] plugin. With this plugin, you can use shortcut keys to select, e.g. a function, and the send it to Conjure for evaluation. 
 
-=== Configuration
+== Configuration
 
 You just need to configure Conjure to enable tree-sitter support:
 [source,lua]
@@ -17,7 +17,7 @@ vim.g['conjure#extract#tree_sitter#enabled'] = true
 
 After that, update your config, open a Lua buffer and you're good to go. 
 
-=== Constraint
+== Constraint
 
 - Local variables won't be preserved from evaluation to evalutation. This behavior is the same as Lua's REPL. To overcome this, just use global variables when interacting with Conjure.
 
