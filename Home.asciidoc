@@ -18,6 +18,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
 
 == Guides, posts, recipes and tricks
 
+ * https://github.com/Olical/conjure/wiki/Client-features[Client features]
  * https://github.com/rafaeldelboni/nvim-fennel-lsp-conjure-as-clojure-ide[Basic config to transform your NVIM in a powerful Clojure IDE using fennel, clojure-lsp and Conjure]
  * Practicalli :heart:
  ** https://practicalli.github.io/clojure/clojure-editors/editor-install-guides/neovim-conjure.html[Neovim and Conjure install guide]
