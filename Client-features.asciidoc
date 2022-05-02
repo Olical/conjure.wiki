@@ -21,7 +21,7 @@ This table is dense and tries to bring together a lot of disparate information s
  * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
 
 |===
-|<<Client>> |<<Config>> |<<State>> |<<Context>> |<<Eval>> |<<Eval file>> |<<Input prompt>> |<<Doc lookup>> |<<Go to def>> |<<Completions>> |Form node? |Debugger
+|<<Client>> |<<Config>> |<<State>> |<<Context>> |<<Eval>> |<<Eval file>> |<<Input prompt>> |<<Doc lookup>> |<<Go to def>> |<<Completions>> |<<Form node>> |<<Debugger>>
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
 |✅
@@ -136,4 +136,20 @@ Once again, a similar story! Your `doc-str` function is given some `opts` which 
 
 === Completions
 
-...
+Your client module needs to contain a `completions` function for this to work, it'll be given another `opts` table with a `prefix` string inside it, that's the prefix you're trying to find and list results for. The results you're returning should fit the format of any Neovim omnicompletion function which is well documented and standardise.
+
+There's nothing special here, it's a normal omnicompletion function except you're called automatically when required, possibly part of an async completion system (all managed for you!) and you're given more context to work with. So a bunch of the hard steps are done for you, you just have to turn a prefix string into a list of omnicompletion compatible results. Conjure handles the rest of the plumbing.
+
+The https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/fennel/aniseed.fnl#L194-L248[Aniseed client is a good example of this system] despite it's complexities. It's doing a lot of work to evaluate chunks of code to attempt to pull values out of the local scope and peek into tables to get their keys but I think it'll show you everything that needs to be done.
+
+=== Form node
+
+A mostly unused feature for now, it's called from the `conjure.tree-sitter` module as it tries to find a good chunk of code to extract (presumably for evaluation). So as it walks up the tree it'll repeatedly ask your client's `form-node?` function if the given tree-sitter node is a "form" or not, essentially meaning "can you evaluate this or should I walk up higher?".
+
+This allows each client to decide which kind of nodes it considers runnable or not. You might want to disregard the `if` part of `if (a) { b() }` for example. This concept should make it easier for client implementers to support non-Lisp languages which sometimes don't have clearly defined form boundaries.
+
+=== Debugger
+
+This doesn't exist yet but hopefully will do soon. It'll involve another set of functions your client must implement to participate. The actual debugger UI will be provided by another 3rd party plugin the user will have to install and learn but Conjure will be the bridge between your language and that debugger UI plugin.
+
+This will probably only be possible for a small subset of clients that have very rich REPL toolchains, such as Clojure and nREPL+CIDER (which is the initial target for this concept).
