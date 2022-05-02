@@ -21,7 +21,7 @@ This table is dense and tries to bring together a lot of disparate information s
  * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
 
 |===
-|<<Client>> |<<Config>> |<<State>> |<<Context>> |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
+|<<Client>> |<<Config>> |<<State>> |<<Context>> |<<Eval>> |<<Eval file>> |<<Input prompt>> |<<Doc lookup>> |<<Go to def>> |<<Completions>> |Form node? |Debugger
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
 |✅
@@ -80,7 +80,7 @@ For Clojure, this includes nREPL connections, so you can actually set up an `aut
 Then the rest of the Clojure client calls this `get` function with various path parts to extract the current value depending on the state key (which defaults to `"default"`) like so: `(state.get :conn)` or `(state.get :foo :bar :baz)` to drill into something.
 
 So calling `new-state` returns a lookup function that sort of behaves like `get-in` but with varargs. You give `new-state` a function so that it can be called for you every time a new state is created. If a state key is reused you get the original state value back out.
-
+https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/server.fnl#L58-L90
 === Context
 
 The term used to describe the "name" of the buffer in terms of the connected REPL or language. So for Clojure this is the namespace name, for Fennel+Aniseed this is the module name. Both of these roughly line up with the file path but they sometimes have subtle differences.
@@ -103,3 +103,37 @@ Depending on your language the pattern may be enough to get by or you may need a
        (str.split "%s+")
        (a.first)))
 ----
+
+=== Eval
+
+The `eval-str` method is invoked on clients from various parts of the Conjure UX. This includes evaluation of forms (through tree-sitter or older methods), `:ConjureEval` invocations, visual selections, eval at mark etc. You don't really need to know where it came from or why, you just need to evaluate the string under `opts.code` (`opts` being the single table argument your function receives) using the various other options as you see fit.
+
+You can see a detailed breakdown of the values under `opts` in the helptext with `:helpgrep eval-str`. The best way to really understand this and implement your own is to read through the https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/action.fnl#L119-L130[Clojure implementation] which calls out to https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/server.fnl#L58-L90[other functions] in this relatively complex client.
+
+=== Eval file
+
+Just like `eval-str` except you're given a path and told to evaluate that somehow. I think the https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/fennel/aniseed.fnl#L160-L163[Fennel Aniseed client is a good example of this one], it actually reads the file into memory and then delegates to `eval-str`!
+
+This demonstrates how the `opts` table is fairly similar across the evaluation functions. The contents of `opts` could changes over time (hopefully only growing), so I'll still refer to `:helpgrep eval-file` for further details.
+
+=== Input prompt
+
+This isn't a client module feature but a function you can rely on if your client supports prompting for user input for whatever reason.
+
+The nREPL transport implementation (used by the Clojure nREPL client, but not exclusive to it) will detect when input is required thanks to the nREPL protocol and then https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/remote/nrepl.fnl#L70-L77[prompt the user on your behalf].
+
+This feature support relies on `conjure.extract/prompt` to receive input but it's up to you and your REPL to know when that's required and how it gets there.
+
+=== Doc lookup
+
+Much like an evaluation, you're given a string and your client has to turn that into documentation... somehow. You must implement the `doc-str` function which, like `eval-str` and `eval-file` takes some `opts` and does whatever it sees fit.
+
+In the case of https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/fennel/aniseed.fnl#L156-L158[Aniseed's client] it wraps the `opts.code` in a documentation lookup string and evaluates it. With Clojure and nREPL we can send a `(doc ...)` chunk of code or invoke nREPL's `info` operation.
+
+=== Go to def
+
+Once again, a similar story! Your `doc-str` function is given some `opts` which contains a `code` string and you have to work out the rest. https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/action.fnl#L215-L247[Clojure's implementation] is probably the most extensive here too. It handles a bunch of fallback cases since Clojure can be referring to other Clojure code local to your project, in a library or even Java!
+
+=== Completions
+
+...
