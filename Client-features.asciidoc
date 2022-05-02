@@ -1,5 +1,3 @@
-== Work in progress!
-
 Conjure adds support for various languages through "clients", these are Lua modules that expose a selection of functions and values that allow the wider Conjure UX to interact with the target language. There's more information on configuring Conjure to point at clients depending on the filetype under https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/doc/conjure.txt#L869-L1056[`:h conjure-clients`].
 
 Some of these functions and values are optional so the support for various features in the Conjure client interface varies from client to client. Sometimes this is due to time constraints (there's only so many hours to work across many languages and ecosystems), other times it's due to the way we're forced to communicate with a REPL holding us back feature-wise.
@@ -13,17 +11,12 @@ There are also some features that aren't strictly part of the interface and may 
 
 This table is dense and tries to bring together a lot of disparate information spread out across a lot of code. It will fall out of sync with the released code from time to time, if you spot an issue, please help the community by correcting it.
 
-== TODO
-
- * [ ] Data table listing the languages, features and their overlap
- * [ ] Information about each client (source code, docs etc)
- * [ ] Information about each feature (how to implement it, examples, what it does)
- * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
-
 |===
-|<<Client>> |<<Config>> |<<State>> |<<Context>> |<<Eval>> |<<Eval file>> |<<Input prompt>> |<<Doc lookup>> |<<Go to def>> |<<Completions>> |<<Form node>> |<<Debugger>>
+|<<Client>> |<<Config>> |<<State>> |<<Context>> |<<Eval>> |<<Eval file>> |
+<<Input prompt>> |<<Doc lookup>> |<<Go to def>> |<<Completions>> |<<Form node>> |<<Debugger>>
 
-|https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
+|https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)]
+https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
 |✅
 |✅
 |✅
@@ -33,6 +26,20 @@ This table is dense and tries to bring together a lot of disparate information s
 |✅
 |✅
 |✅
+|❌
+|❌
+
+|https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
+https://github.com/Olical/conjure/tree/master/fnl/conjure/client/janet[_src_]
+|✅
+|✅
+|❌
+|✅
+|✅
+|❌
+|✅
+|❌
+|❌
 |❌
 |❌
 
@@ -80,7 +87,7 @@ For Clojure, this includes nREPL connections, so you can actually set up an `aut
 Then the rest of the Clojure client calls this `get` function with various path parts to extract the current value depending on the state key (which defaults to `"default"`) like so: `(state.get :conn)` or `(state.get :foo :bar :baz)` to drill into something.
 
 So calling `new-state` returns a lookup function that sort of behaves like `get-in` but with varargs. You give `new-state` a function so that it can be called for you every time a new state is created. If a state key is reused you get the original state value back out.
-https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/server.fnl#L58-L90
+
 === Context
 
 The term used to describe the "name" of the buffer in terms of the connected REPL or language. So for Clojure this is the namespace name, for Fennel+Aniseed this is the module name. Both of these roughly line up with the file path but they sometimes have subtle differences.
