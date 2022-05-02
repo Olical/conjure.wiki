@@ -21,7 +21,7 @@ This table is dense and tries to bring together a lot of disparate information s
  * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
 
 |===
-|Client |<<Config>> |State |Context |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
+|Client |<<Config>> |<<State>> |Context |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
 |✅
@@ -52,3 +52,23 @@ The client calls out to `conjure.config/merge` to merge their defaults into the 
     {:nrepl
      {:foo true}}}})
 ----
+
+=== State
+
+Clients can store stateful values inside Conjure's state system. The benefit for storing stateful things inside this system is that user's can set a state key with `:ConjureClientState any-distinct-string-here!` and get a whole new parallel copy of all the client state.
+
+For Clojure, this includes nREPL connections, so you can actually set up an `autocmd` to set your `:ConjureClientState ...` key to `clj` or `cljs` as you hop around your project's front and backend source code (for example). https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/state.fnl#L4-L9[Clojure's usage looks like this]: 
+
+[source,fennel]
+----
+(defonce get
+  (client.new-state
+    (fn []
+      {:conn nil
+       :auto-repl-proc nil
+       :join-next {:key nil}})))
+----
+
+Then the rest of the Clojure client calls this `get` function with various path parts to extract the current value depending on the state key (which defaults to `"default"`) like so: `(state.get :conn)` or `(state.get :foo :bar :baz)` to drill into something.
+
+So calling `new-state` returns a lookup function that sort of behaves like `get-in` but with varargs. You give `new-state` a function so that it can be called for you every time a new state is created. If a state key is reused you get the original state value back out.
