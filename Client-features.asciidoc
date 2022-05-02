@@ -19,3 +19,36 @@ This table is dense and tries to bring together a lot of disparate information s
  * [ ] Information about each client (source code, docs etc)
  * [ ] Information about each feature (how to implement it, examples, what it does)
  * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
+
+|===
+|Client |<<Config>> |State |Context |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
+
+|https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
+|✅
+|✅
+|✅
+|✅
+|✅
+|✅
+|✅
+|✅
+|✅
+|❌
+|❌
+
+|===
+
+== Features
+
+=== Config
+
+The client calls out to `conjure.config/merge` to merge their defaults into the shared tree at module load time. This allows the user to override configuration through the `g:*` global values as they see fit. The config should be nested under `{:client {:name {:transport ...}}}`, so https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/init.fnl#L18[Clojure's looks like this]:
+
+[source,fennel]
+----
+(config.merge
+  {:client
+   {:clojure
+    {:nrepl
+     {:foo true}}}})
+----
