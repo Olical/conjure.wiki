@@ -21,7 +21,7 @@ This table is dense and tries to bring together a lot of disparate information s
  * [ ] Caveats about specific client / feature implementations such as shortcomings due to technical limitations in a specific REPL
 
 |===
-|Client |<<Config>> |<<State>> |Context |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
+|<<Client>> |<<Config>> |<<State>> |<<Context>> |Eval |Eval file |Input prompt |Doc lookup |Go to def |Completions |Form node? |Debugger
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)] https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
 |✅
@@ -38,7 +38,15 @@ This table is dense and tries to bring together a lot of disparate information s
 
 |===
 
-== Features
+== Definitions
+
+=== Client
+
+A Lua module that can be pointed to by the `g:conjure#filetype#...` configuration value. It must export various functions and values that conform to the Conjure client interfaces as described in the `:h conjure-clients` section of the help text. You can find details of each of the possible supported features in the rest of this document.
+
+All you really need to know is that a client is a Lua module that exports some known values, some optional, some required. There's nothing special about them other than that, they can be stored inside Conjure's main repository or in a 3rd party plugin that you configure your Conjure setup to load for a specific file type.
+
+They're lazily loaded as you enter a supported filetype, so there's no harm in having many of them laying around ready to go.
 
 === Config
 
@@ -72,3 +80,26 @@ For Clojure, this includes nREPL connections, so you can actually set up an `aut
 Then the rest of the Clojure client calls this `get` function with various path parts to extract the current value depending on the state key (which defaults to `"default"`) like so: `(state.get :conn)` or `(state.get :foo :bar :baz)` to drill into something.
 
 So calling `new-state` returns a lookup function that sort of behaves like `get-in` but with varargs. You give `new-state` a function so that it can be called for you every time a new state is created. If a state key is reused you get the original state value back out.
+
+=== Context
+
+The term used to describe the "name" of the buffer in terms of the connected REPL or language. So for Clojure this is the namespace name, for Fennel+Aniseed this is the module name. Both of these roughly line up with the file path but they sometimes have subtle differences.
+
+Most REPLs and languages have some concept of this and knowing this value allows us to hop the REPL over into the correct context as we change buffers or evaluate code. For Clojure, we send the namespace name along with every nREPL operation to make sure every evaluation happens in the correct namespace context.
+
+Conjure will either use the `context-pattern` (https://www.lua.org/pil/20.2.html[a Lua pattern]) or `context` function exported by the client module to determine the context for the file. In the pattern case, it'll use the result of the first capture group, with the function call it uses the returned value. The function will be given the first few lines of the file and your job is to parse the context out of that (if any).
+
+This context string extracted from the buffer is then passed to any evaluation related client function calls under `opts.context` for you to use when running code or looking things up.
+
+Depending on your language the pattern may be enough to get by or you may need a function with a few steps of breaking the string up until you can reasonably determine the context string. This varies from client to client but https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/clojure/nrepl/init.fnl#L86-L92[Clojure's context function looks like this]:
+
+[source,fennel]
+----
+(defn context [header]
+  (-?> header
+       (parse.strip-meta)
+       (parse.strip-comments)
+       (string.match "%(%s*ns%s+([^)]*)")
+       (str.split "%s+")
+       (a.first)))
+----
