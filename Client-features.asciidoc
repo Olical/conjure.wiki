@@ -33,7 +33,7 @@ https://github.com/Olical/conjure/blob/master/fnl/conjure/client/fennel/stdio.fn
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Racket-(stdio)[Racket (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/racket/stdio.fnl[_src_]
-|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |✅ |❌ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Hy-(stdio)[Hy (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/hy/stdio.fnl[_src_]
