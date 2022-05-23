@@ -56,6 +56,19 @@ To switch over to evaluating in our browser (or other JavaScript environment dep
 :ConjureShadowSelect app
 ----
 
+A hacky way to automate this build selection is to use this autocommand:
+
+[source,vim]
+----
+function! AutoConjureSelect()
+  let shadow_build=system("ps aux | grep 'shadow-cljs watch' | head -1 | sed -E 's/.*?shadow-cljs watch //' | tr -d '\n'")
+  let cmd='ConjureShadowSelect ' . shadow_build
+  execute cmd
+endfunction
+command! AutoConjureSelect call AutoConjureSelect()
+autocmd BufReadPost *.cljs :AutoConjureSelect
+----
+
 Now all further evaluations will be in your configured ClojureScript runtime.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
