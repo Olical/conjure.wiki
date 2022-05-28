@@ -163,9 +163,11 @@ The https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be0
 
 === Form node
 
-A mostly unused feature for now, it's called from the `conjure.tree-sitter` module as it tries to find a good chunk of code to extract (presumably for evaluation). So as it walks up the tree it'll repeatedly ask your client's `form-node?` function if the given tree-sitter node is a "form" or not, essentially meaning "can you evaluate this or should I walk up higher?".
+Only used by Lisp-y clients for now, it's called from the `conjure.tree-sitter` module as it tries to find a good chunk of code to extract (presumably for evaluation). So as it walks up the tree it'll repeatedly ask your client's `form-node?` function if the given tree-sitter node is a "form" or not, essentially meaning "can you evaluate this or should I walk up higher?".
 
 This allows each client to decide which kind of nodes it considers runnable or not. You might want to disregard the `if` part of `if (a) { b() }` for example. This concept should make it easier for client implementers to support non-Lisp languages which sometimes don't have clearly defined form boundaries.
+
+When implementing this you _must_ always return a boolean. So either `true` or `false`, `nil` will not work. Make sure your code accounts for all cases so you never accidentally return something other than that because `false` is the only value that really does something (causes Conjure to walk further up the tree to find a more suitable node).
 
 === Debugger
 
