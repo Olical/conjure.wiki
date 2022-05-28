@@ -17,39 +17,39 @@ This table is dense and tries to bring together a lot of disparate information s
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Clojure[Clojure (nREPL)]
 https://github.com/Olical/conjure/tree/master/fnl/conjure/client/clojure/nrepl[_src_]
-|✅ |✅ |✅ |✅ |✅ |✅ |✅ |✅ |✅ |❌ |❌
+|✅ |✅ |✅ |✅ |✅ |✅ |✅ |✅ |✅ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
 https://github.com/Olical/conjure/tree/master/fnl/conjure/client/janet/netrepl.fnl[_src_]
-|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(Aniseed)[Fennel (Aniseed)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/fennel/aniseed.fnl[_src_]
-|✅ |❌ |✅ |✅ |✅ |❌ |✅ |❌ |✅ |❌ |❌
+|✅ |❌ |✅ |✅ |✅ |❌ |✅ |❌ |✅ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Fennel-(stdio)[Fennel (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/fennel/stdio.fnl[_src_]
-|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Racket-(stdio)[Racket (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/racket/stdio.fnl[_src_]
-|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Hy-(stdio)[Hy (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/hy/stdio.fnl[_src_]
-|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Scheme-(stdio)[Scheme (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/scheme/stdio.fnl[_src_]
-|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Guile-(socket)[Guile (socket)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/guile/socket.fnl[_src_]
-|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Common-Lisp-(Swank)[Common Lisp (Swank)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/common-lisp/swank.fnl[_src_]
-|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
+|✅ |✅ |✅ |✅ |✅ |❌ |✅ |❌ |❌ |✅ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Lua-(neovim)[Lua (Neovim)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/lua/neovim.fnl[_src_]
