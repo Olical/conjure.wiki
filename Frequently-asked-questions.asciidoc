@@ -45,6 +45,6 @@ TL;DR:
 
 == What does `(Unknown)` mean in the log when connecting to a Clojure nREPL?
 
-This means the REPL doesn't know which language we're in when Conjure asked it via reader conditionals, so it sends `#?(:clj :clj :cljs :cljs...)` and then uses that information to display what kind of REPL it is.
+You'll see an "unknown" REPL environment when the Clojure client asks the nREPL server to elaborate on a particular nREPL session. We try to check if it's a ClojureScript or Clojure environment (among others) and if this fails or times out we end up with an unknown environment. This is totally fine and expected if the nREPL is a little overloaded at startup, for example.
 
-Sometimes that results in a `nil` or error which usually means the nREPL is a little non-standard. This can also be cause when the nREPL is just busy when we ask, rather than waiting around for this optional information we move on since we can always check it later by listing the sessions.
+You can always list the sessions at a later time and get the type printed if it was just too slow to respond in the first place.
