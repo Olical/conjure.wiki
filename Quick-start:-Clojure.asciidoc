@@ -29,7 +29,7 @@ Now start your nREPL server with the added CIDER middleware.
 
 [source,bash]
 ----
-clj -m nrepl.cmdline \
+clj -M -m nrepl.cmdline \
     --middleware "[cider.nrepl/cider-middleware]" \
     --interactive
 ----
@@ -62,6 +62,6 @@ lein repl
 
 == Start editing!
 
-Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a file providing the `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started.
+Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a file providing the `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started. Note .nrepl-port file is in working directory that you ran clj nrepl.cmdline from so start nvim in that directory.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
