@@ -15,30 +15,32 @@ You can skip this section by installing https://github.com/clojure-vim/vim-jack-
 
 === With Clojure CLI
 
-Configure your `deps.edn` like so to acquire the appropriate dependencies.
+Configure an alias in the project or user level `deps.edn` file to include the appropriate dependencies.
 
 [source,edn]
 ----
-{:deps
- {org.clojure/clojure {:mvn/version "1.10.1"}
-  nrepl/nrepl {:mvn/version "0.7.0"}
-  cider/cider-nrepl {:mvn/version "0.25.2"}}}
+{:aliases
+ {:repl/conjure
+  {:extra-deps {nrepl/nrepl       {:mvn/version "0.9.0"}
+                cider/cider-nrepl {:mvn/version "0.28.4"}}
+   :main-opts  ["-m" "nrepl.cmdline"
+                "--middleware" "[cider.nrepl/cider-middleware]"
+                "--interactive"]}
+  }}
 ----
 
-Now start your nREPL server with the added CIDER middleware.
+In the root of the project, start a REPL process and an nREPL server with the added CIDER middleware.
 
 [source,bash]
 ----
-clj -M -m nrepl.cmdline \
-    --middleware "[cider.nrepl/cider-middleware]" \
-    --interactive
+clj -M:repl/conjure 
 ----
 
 Alternatively, you can start the same thing without creating a `deps.edn` file with this.
 
 [source,bash]
 ----
-clj -Sdeps '{:deps {nrepl/nrepl {:mvn/version "0.7.0"} cider/cider-nrepl {:mvn/version "0.25.2"}}}' \
+clj -Sdeps '{:deps {nrepl/nrepl {:mvn/version "0.9.0"} cider/cider-nrepl {:mvn/version "0.28.4"}}}' \
     -m nrepl.cmdline \
     --middleware '["cider.nrepl/cider-middleware"]' \
     --interactive
