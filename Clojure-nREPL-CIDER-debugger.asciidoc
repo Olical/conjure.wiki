@@ -33,6 +33,19 @@ Now evaluate that code by invoking it with `(add 1 2)`. This should pause the RE
 
 As the output shows, we can inspect a specific value by executing `:ConjureCljDebugInput inspect-prompt` then entering the name of a value we're interested in at the following prompt, such as `b`. It will then print information about the value you asked about.
 
-We can print the current value and information about it with `:ConjureCljDebugInput inspect` or the locals with `:ConjureCljDebugInput locals`.
+We can print the current value and information about it with `:ConjureCljDebugInput inspect` or the locals with `:ConjureCljDebugInput locals`, which looks like the output below.
+
+[source,fennel]
+----
+; --------------------------------------------------------------------------------
+; CIDER debugger
+; Class: clojure.lang.PersistentArrayMap
+; Contents: 
+;   a = 1
+;   b = 2
+; 
+; Respond with :ConjureCljDebugInput [input]
+; Inputs: continue, locals, inspect, trace, here, continue-all, next, out, inject, inspect-prompt, quit, in, eval
+----
 
 Not all features will work correctly, this is a best effort approach and just a stop gap until the DAP system is ready to go.
