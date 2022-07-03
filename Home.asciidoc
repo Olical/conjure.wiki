@@ -20,7 +20,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
 
  * https://gist.github.com/pyrmont/73d10c74d14f26772fd276c38ee3490d[Connecting to a Figwheel ClojureScript REPL]
  * https://github.com/Olical/conjure/wiki/Clojure-nREPL-CIDER-debugger[Clojure nREPL CIDER debugger]
- * https://github.com/Olical/conjure/wiki/Client-features[Client features]
+ * https://github.com/Olical/conjure/wiki/Client-features[Client feature support matrix]
  * https://github.com/rafaeldelboni/nvim-fennel-lsp-conjure-as-clojure-ide[Basic config to transform your NVIM in a powerful Clojure IDE using fennel, clojure-lsp and Conjure]
  * Practicalli :heart:
  ** https://practicalli.github.io/clojure/clojure-editors/editor-install-guides/neovim-conjure.html[Neovim and Conjure install guide]
