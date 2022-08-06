@@ -53,7 +53,7 @@ https://github.com/Olical/conjure/blob/master/fnl/conjure/client/common-lisp/swa
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Lua-(neovim)[Lua (Neovim)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/lua/neovim.fnl[_src_]
-|✅ |✅ |❌ |✅ |✅ |❌ |❌ |❌ |❌ |❌ |❌
+|✅ |✅ |❌ |✅ |✅ |❌ |✅ |❌ |❌ |❌ |❌
 
 |https://github.com/Olical/conjure/wiki/Quick-start:-Julia-(stdio)[Julia (stdio)]
 https://github.com/Olical/conjure/blob/master/fnl/conjure/client/julia/stdio.fnl[_src_]
