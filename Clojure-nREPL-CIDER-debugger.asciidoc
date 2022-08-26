@@ -1,6 +1,6 @@
 == Expectations
 
-The CIDER debugger support inside Conjure is *very* rough and minimal. It has the bare bones set of features to let you inspect things but it's not intended to be particularly pretty or smooth. This role will be filled by https://github.com/Olical/clojure-cider-dap-server[Olical/clojure-cider-dap-server] in the near future.
+The CIDER debugger support inside Conjure is *very* rough and minimal. It has the bare bones set of features to let you inspect things but it's not intended to be particularly pretty or smooth. This role will be filled by https://github.com/Olical/clojure-dap[Olical/clojure-dap] in the near future.
 
 == Usage
 
