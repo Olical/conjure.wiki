@@ -6,7 +6,7 @@ The CIDER debugger support inside Conjure is *very* rough and minimal. It has th
 
 We initialise the debugger by running `:ConjureCljDebugInit` inside a Clojure buffer connected to a CIDER enabled nREPL.
 
-Once done, you can add `#dbg` tags into your code where you would like it to pause. Once done, re-evaluate the code with the new `#dbg` tags like so:
+Once done, you can add `#break` tags into your code where you would like it to pause. Once done, re-evaluate the code with the new `#break` tags like so:
 
 [source,clojure]
 ----
@@ -14,7 +14,7 @@ Once done, you can add `#dbg` tags into your code where you would like it to pau
   "Hello, World!
   This is a function."
   [a b]
-  #dbg (+ a b))
+  #break (+ a b))
 ----
 
 Now evaluate that code by invoking it with `(add 1 2)`. This should pause the REPL and print something like this:
