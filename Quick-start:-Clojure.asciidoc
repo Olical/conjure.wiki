@@ -7,7 +7,7 @@ Conjure has deep support for Clojure either in the original JVM setting or JavaS
 . Install the latest https://neovim.io/[Neovim].
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
 . Install the https://clojure.org/guides/getting_started[Clojure CLI tools] (my preference) or https://leiningen.org/[Leiningen].
-. Get a project set up with the CLI tools or Leingingen.
+. Get a project set up with the CLI tools or Leiningen.
 
 == Start your nREPL + CIDER middleware
 
