@@ -19,6 +19,6 @@ After that, update your config, open a Lua buffer and you're good to go.
 
 == Constraint
 
-- Local variables won't be preserved from evaluation to evalutation. This behavior is the same as Lua's REPL. To overcome this, just use global variables when interacting with Conjure.
+- <del>Local variables won't be preserved from evaluation to evalutation. This behavior is the same as Lua's REPL. To overcome this, just use global variables when interacting with Conjure.</del>
 
 - Right now the code evaluation is blocking. Later there might be other clients implemented as a standalone REPL that provide non-blocking evaluation. 
