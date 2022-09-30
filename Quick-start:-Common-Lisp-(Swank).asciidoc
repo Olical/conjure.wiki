@@ -13,7 +13,7 @@ ros use sbcl-bin
 
 == Start your Swank server
 
-If you are just using sbcl and want to get started quickly with swank, run this in a separate terminal (assuming you have quicklisp installed). This will use the default `4005` port.
+Open a new terminal, `cd` into the project folder, and run this in a separate terminal to start a swank server for your project. This will use the default `4005` port.
 
 ```sh
 ros run --eval '(ql:quickload :swank)'  --eval '(swank:create-server :dont-close t)'
