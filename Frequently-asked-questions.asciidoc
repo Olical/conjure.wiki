@@ -27,7 +27,7 @@ Have a look through `fnl/conjure/**.fnl` for what's available, not an awful lot 
 
 == Why Neovim? Will you ever support Vim?
 
-I'm not a huge fan of VimL despite spending years trying to get semi-decent and it and I think it adds a huge amount of overhead to any Vim based project. I have never felt that I could attempt something ambitious with it because I'll get tangled up in my own code in no time. The syntax and semantics are just not good enough to build complex software, in my opinion.
+I'm not a huge fan of VimL despite spending years trying to get semi-decent at it and I think it adds a huge amount of overhead to any Vim based project. I have never felt that I could attempt something ambitious with it because I'll get tangled up in my own code in no time. The syntax and semantics are just not good enough to build complex software, in my opinion.
 
 As you may be aware, I'm obsessed with Lisps (mostly Clojure, but still), and there's a myriad of ways to compile nice Lispy languages to Lua. Neovim has wholeheartedly embraced Lua by embedding LuaJIT (an _incredibly_ fast runtime) and gone down the path of turning VimL into a compatibility layer from a bygone era. The goal is to make Lua the first class language in Neovim while automatically compiling VimL to Lua for you.
 
