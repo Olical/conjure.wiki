@@ -48,3 +48,18 @@ TL;DR:
 You'll see an "unknown" REPL environment when the Clojure client asks the nREPL server to elaborate on a particular nREPL session. We try to check if it's a ClojureScript or Clojure environment (among others) and if this fails or times out we end up with an unknown environment. This is totally fine and expected if the nREPL is a little overloaded at startup, for example.
 
 You can always list the sessions at a later time and get the type printed if it was just too slow to respond in the first place.
+
+== My log buffer is full of diagnostic warnings and errors / a plugin is running in the log buffer and I don't want it to
+
+In older versions of Conjure there was a bug (of sorts) that meant that only _some_ of the normal auto commands fired when the log buffer was created. This meant that we had syntax highlighting in the log and HUD but no extra plugins loaded for the relevant buffer filetype. So you'd have highlighting, but no Language Server Protocol linting, for example.
+
+Neovim introduce a change at some point that meant this partial buffer initialisation no longer loaded the syntax highlighting, so the buffer just became plain text after a Neovim update.
+
+https://github.com/Olical/conjure/pull/420[A PR was opened that fixed this], fully loaded the buffer, fixing the bug and returning the colour to the window. This also had the side effect of actually triggering the right auto commands (as it should have in the first place) and loading things like linters and LSP plugins.
+
+If you would like to turn off certain plugins for the log you can do so through auto commands as shown by https://github.com/Olical/conjure/issues/427#issuecomment-1271020140[@walterl in issue #427]. This example just disables the vim diagnostics, hiding the warnings and errors. You may want to call something else if you're having trouble with other similar plugins.
+
+[source,vim]
+----
+autocmd BufNewFile conjure-log-* lua vim.diagnostic.disable(0)
+----
