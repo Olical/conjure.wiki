@@ -3,7 +3,7 @@
 
 . Install the latest https://neovim.io/[Neovim].
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
-. Install https://github.com/google/evcxr[evcxr].
+. Install https://github.com/evcxr/evcxr/blob/main/evcxr_repl/README.md[evcxr_repl].
 . Install the https://github.com/nvim-treesitter/nvim-treesitter[nvim-treesitter] plugin.
 . Run `:TSInstall rust` to install parser for Rust.
 . (Optional) Install the https://github.com/nvim-treesitter/nvim-treesitter-textobjects[nvim-treesitter-textobjects] plugin. With this plugin, you can use shortcut keys to select, e.g. a function, and the send it to Conjure for evaluation. 
