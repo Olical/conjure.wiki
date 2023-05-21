@@ -1,0 +1,30 @@
+Placing the following code in `.lnvim.fnl` with https://github.com/Olical/nvim-local-fennel[Olical/nvim-local-fennel] installed will give you the `<localleader>ev` mapping in Clojure buffers. This allows you to send the root form under your cursor to https://github.com/scicloj/clay[Clay] for rendering.
+
+[source,fennel]
+----
+(module viz.lnvim
+  {autoload {a aniseed.core
+             str aniseed.string
+             nvim aniseed.nvim
+             eval conjure.eval
+             extract conjure.extract}})
+
+(defn eval-clojure-for-viz []
+  (eval.eval-str
+    {:origin "custom-clay-wrapper"
+     :code (str.join
+             ""
+             ["(scicloj.clay.v2.api/handle-form! `" (a.get (extract.form {:root? true}) :content) ")"])}))
+
+(defn on-filetype []
+  (nvim.buf_set_keymap
+    0 :n "<localleader>ev" ""
+    {:callback eval-clojure-for-viz}))
+
+(def augroup (nvim.create_augroup :viz.lnvim {}))
+(nvim.create_autocmd
+  :Filetype
+  {:group augroup
+   :pattern ["clojure"]
+   :callback on-filetype})
+----
