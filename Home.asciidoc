@@ -24,7 +24,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/Olical/conjure/wiki/Clojure-nREPL-CIDER-debugger[Clojure nREPL CIDER debugger]
  * https://github.com/Olical/conjure/wiki/Client-features[Client feature support matrix]
  * https://github.com/rafaeldelboni/nvim-fennel-lsp-conjure-as-clojure-ide[Basic config to transform your NVIM in a powerful Clojure IDE using fennel, clojure-lsp and Conjure]
- * [Practicalli Neovim](https://practical.li/neovim/) :heart:
+ * https://practical.li/neovim/[Practicalli Neovim - install & user guide] :heart:
  * https://blog.djy.io/conjuring-clojure-in-vim-2020-edition/[Conjuring Clojure in Vim: 2020 Edition]
  * https://hpointu.github.io/blog/dev/2020/09/27/neovim-aniseed-plugin.html[Neovim plugins with Fennel and Aniseed]
  * https://oli.me.uk/getting-started-with-clojure-neovim-and-conjure-in-minutes/[Getting started with Clojure, Neovim and Conjure in minutes]
