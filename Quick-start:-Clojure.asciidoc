@@ -1,6 +1,6 @@
 > https://clojure.org/[Clojure] is a robust, practical, and fast programming language with a set of useful features that together form a simple, coherent, and powerful tool.
 
-Conjure has deep support for Clojure either in the original JVM setting or JavaScript via ClojureScript. We're focusing on regular JVM Clojure here, see other guides for specifics on ClojureScript since it has it's own nuances.
+Conjure has deep support for Clojure either in the original JVM setting or JavaScript via ClojureScript. We're focusing on regular JVM Clojure here, see other guides for specifics on ClojureScript since it has its own nuances.
 
 == Prerequisites
 
