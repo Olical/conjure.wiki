@@ -63,3 +63,15 @@ If you would like to turn off certain plugins for the log you can do so through 
 ----
 autocmd BufNewFile conjure-log-* lua vim.diagnostic.disable(0)
 ----
+
+For Neovim, a Lua version of autocmd to disable LSP diagnostics 
+
+[source,vim]
+----
+      vim.api.nvim_create_autocmd("BufNewFile", {
+        group = vim.api.nvim_create_augroup("conjure_log_disable_lsp", { clear = true }),
+        pattern = { "conjure-log-*" },
+        callback = function() vim.diagnostic.disable(0) end,
+        desc = "Conjure Log disable LSP diagnostics",
+      })
+----
