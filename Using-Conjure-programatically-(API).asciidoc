@@ -86,7 +86,7 @@ client["with-filetype"]("janet", eval["eval-str"], {
 
 == Using a custom test framework (Clojure)
 
-Conjure comes with support for running tests using Clojure's built-in test framework `clojure.test`, as well as a popular alternative test runner [Kaocha](https://github.com/lambdaisland/kaocha). However, there are many alternative test runners and test frameworks, so it can be desirable to define custom Conjure test-runners to allow for running the tests in projects that use those alternative frameworks.
+Conjure comes with support for running tests using Clojure's built-in test framework `clojure.test`, as well as a popular alternative test runner https://github.com/lambdaisland/kaocha[Koacha]. However, there are many alternative test runners and test frameworks, so it can be desirable to define custom Conjure test-runners to allow for running the tests in projects that use those alternative frameworks.
 
 [source,lua]
 ----
