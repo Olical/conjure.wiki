@@ -83,3 +83,36 @@ client["with-filetype"]("janet", eval["eval-str"], {
   end
 })
 ----
+
+== Using a custom test framework (Clojure)
+
+Conjure comes with support for running tests using Clojure's built-in test framework `clojure.test`, as well as a popular alternative test runner [Kaocha](https://github.com/lambdaisland/kaocha). However, there are many alternative test runners and test frameworks, so it can be desirable to define custom Conjure test-runners to allow for running the tests in projects that use those alternative frameworks.
+
+[source,lua]
+----
+local clj_actions = require("conjure.client.clojure.nrepl.action")
+
+-- In this example, I'm defining a runner for Lazytest
+clj_actions["test-runners"].lazytest = {
+  -- A root namespace that will be `required` before calling the actual functions and used as the namespace for all functions below.
+  ["namespace"] = "lazytest.runner.console",
+  -- Function to run all loaded tests.
+  ["all-fn"] = "run-all-tests",
+  -- Function to run a specified namespace's tests.
+  ["ns-fn"] = "run-tests",
+  -- Function to run a single test.
+  ["single-fn"] = "run-test-var",
+  -- Some test runners allow for options to be passed to the `-fn` calls above. (For example, kaocha's default is `{:kaocha/color? false}`.)
+  ["default-call-suffix"] = "",
+  -- Some test runners use vars, others use lists of vars or resolved symbols. The prefix and suffix allow for wrapping the test var as needed.
+  -- Lazytest relies on vars, so the below renders as `#'some-ns/some-fn-test`.
+  ["name-prefix"] = "#'",
+  ["name-suffix"] = "",
+}
+
+-- Instead of overwriting the `current_form_names` with `=`, insert so that you can merely switch the runner to switch between test runners.
+table.insert(vim.g["conjure#client#clojure#nrepl#test#current_form_names"], "describe")
+
+-- Actually set the test runner here. This is documented in Conjure's help docs.
+vim.g["conjure#client#clojure#nrepl#test#runner"] = "lazytest"
+----
