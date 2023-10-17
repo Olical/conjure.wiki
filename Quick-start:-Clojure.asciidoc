@@ -52,7 +52,7 @@ Simply add the CIDER plugin to your `project.clj`.
 
 [source,clojure]
 ----
-:plugins [[cider/cider-nrepl "0.24.0"]]
+:plugins [[cider/cider-nrepl "0.40.0"]]
 ----
 
 And start your REPL which will automatically start nREPL + CIDER.
