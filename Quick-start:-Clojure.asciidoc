@@ -11,7 +11,7 @@ Conjure has deep support for Clojure either in the original JVM setting or JavaS
 
 == Start your nREPL + CIDER middleware
 
-You can skip this section by installing https://github.com/clojure-vim/vim-jack-in[vim-jack-in] and executing the appropriate command such as `:Clj` or `:Lein`. It'll start an nREPL server with all of the appropriate middleware inside your Neovim instance, you can then connect to it as described in the https://github.com/Olical/conjure/wiki/Quick-start%3A-Clojure/_edit#start-editing[final section].
+You can skip this section by installing https://github.com/clojure-vim/vim-jack-in[vim-jack-in] and executing the appropriate command such as `:Clj` or `:Lein`. It'll start an nREPL server with all of the appropriate middleware inside your Neovim instance, you can then connect to it as described in the https://github.com/Olical/conjure/wiki/Quick-start:-Clojure#start-editing[final section].
 
 === With Clojure CLI
 
