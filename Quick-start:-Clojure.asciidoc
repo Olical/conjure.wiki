@@ -15,7 +15,7 @@ You can skip this section by installing https://github.com/clojure-vim/vim-jack-
 
 === With Clojure CLI
 
-Configure an alias in the project or user level `deps.edn` file to include the appropriate dependencies, e.g. `XDG_CONFIG_HOME/clojure/deps.edn` or `HOME/.clojure/deps.edn`.
+Configure an alias in the project or user level `deps.edn` file to include the appropriate dependencies, e.g. `XDG_CONFIG_HOME/clojure/deps.edn` or `$HOME/.clojure/deps.edn`.
 
 [source,edn]
 ----
