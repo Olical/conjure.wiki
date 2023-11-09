@@ -11,7 +11,7 @@ Conjure has deep support for Clojure either in the original JVM setting or JavaS
 
 == Start your nREPL + CIDER middleware
 
-You can skip this section by installing https://github.com/clojure-vim/vim-jack-in[vim-jack-in] and executing the appropriate command such as `:Clj` or `:Lein`. It'll start an nREPL server with all of the appropriate middleware inside your Neovim instance, you can then connect to it as described in the final section.
+You can skip this section by installing https://github.com/clojure-vim/vim-jack-in[vim-jack-in] and executing the appropriate command such as `:Clj` or `:Lein`. It'll start an nREPL server with all of the appropriate middleware inside your Neovim instance, you can then connect to it as described in the https://github.com/Olical/conjure/wiki/Quick-start%3A-Clojure/_edit#start-editing[final section].
 
 === With Clojure CLI
 
@@ -64,6 +64,6 @@ lein repl
 
 == Start editing!
 
-Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a file providing the `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started. Note .nrepl-port file is in working directory that you ran clj nrepl.cmdline from so start nvim in that directory.
+Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a source file, provided `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started. Note that `.nrepl-port` is in the working directory that you ran clj nrepl.cmdline from, so start nvim in that directory.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
