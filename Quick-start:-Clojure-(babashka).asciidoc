@@ -8,9 +8,9 @@ Conjure supports Babashka evaluation over the native nREPL support via the Cloju
 . Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
 . Install https://github.com/borkdude/babashka#installation[babashka].
 
-== Start with an nREPL server
+== Optional: start with an nREPL server from the command line
 
-> This is actually optional as of https://github.com/Olical/conjure/commit/efc6db5db32122790b80295e2ebf19bcb67fa46b[this commit], Conjure will automatically start Babashka for you and connect to it whenever you open a Clojure file and it can't find an existing nREPL to connect to. Babashka is the default evaluation environment for all Clojure buffers.
+> This is actually optional as of https://github.com/Olical/conjure/commit/efc6db5db32122790b80295e2ebf19bcb67fa46b[this commit], Conjure will automatically start Babashka for you and connect to it whenever you open a Clojure file and it can't find an existing nREPL to connect to. Babashka is the default evaluation environment for all Clojure buffers. A .nrepl-port file will automatically be created for you (and deleted after the editing session).
 
 Starting a `bb` nREPL server is as simple as providing a command line argument. It won't pick a port for you or spit it out into a `.nrepl-port` file for Conjure to hook into automatically though. We can use the following to pick a port and place it in a file for Conjure to read.
 
