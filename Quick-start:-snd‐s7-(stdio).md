@@ -21,7 +21,7 @@ You can do this in the Neovim command mode or put the equivalent in your config 
 
 If you want to start up `snd-s7` using a command other than `snd`, you can set this:
 
-* `:let g:conjure#client#snd-s7#stdio#command = "your command"`
+* `:lua vim.g["conjure#client#snd-s7#stdio#command"] = "your command"`
 
 Conjure will automatically start a REPL when you open the first `.scm` file but you may not want it do that just yet. To delay the start of the REPL, set this global variable to `false`.
 
