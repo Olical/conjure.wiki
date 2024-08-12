@@ -9,17 +9,27 @@ Placing the following code in `.lnvim.fnl` with https://github.com/Olical/nvim-l
              eval conjure.eval
              extract conjure.extract}})
 
-(defn eval-clojure-for-viz []
+(defn eval-clojure-for-form-viz []
   (eval.eval-str
     {:origin "custom-clay-wrapper"
      :code (str.join
              ""
-             ["(scicloj.clay.v2.api/handle-form! `" (a.get (extract.form {:root? true}) :content) ")"])}))
+             ["(scicloj.clay.v2.api/make! {:source-path \"" (nvim.fn.expand "%.") "\" :single-form `" (a.get (extract.form {:root? true}) :content) "})"])}))
+
+(defn eval-clojure-for-ns-viz []
+  (eval.eval-str
+    {:origin "custom-clay-wrapper"
+     :code (str.join
+             ""
+             ["(scicloj.clay.v2.api/make! {:source-path \"" (nvim.fn.expand "%.") "\"})"])}))
 
 (defn on-filetype []
   (nvim.buf_set_keymap
     0 :n "<localleader>ev" ""
-    {:callback eval-clojure-for-viz}))
+    {:callback eval-clojure-for-form-viz})
+  (nvim.buf_set_keymap
+    0 :n "<localleader>env" ""
+    {:callback eval-clojure-for-ns-viz}) )
 
 (def augroup (nvim.create_augroup :viz.lnvim {}))
 (nvim.create_autocmd
