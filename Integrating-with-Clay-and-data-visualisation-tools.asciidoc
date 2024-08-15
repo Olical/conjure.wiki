@@ -1,4 +1,4 @@
-Placing the following code in `.lnvim.fnl` with https://github.com/Olical/nvim-local-fennel[Olical/nvim-local-fennel] installed will give you the `<localleader>ev` mapping in Clojure buffers. This allows you to send the root form under your cursor to https://github.com/scicloj/clay[Clay] for rendering.
+Placing the following code in `.lnvim.fnl` with https://github.com/Olical/nvim-local-fennel[Olical/nvim-local-fennel] installed will give you the `<localleader>ev` mapping in Clojure buffers. This allows you to send the root form under your cursor to https://github.com/scicloj/clay[Clay] for rendering. Additionally `<localleader>env` will let you render the current namespace 
 
 [source,fennel]
 ----
