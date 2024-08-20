@@ -6,6 +6,8 @@ This project is to convert the Conjure source and test files from using
 [Aniseed](https://github.com/Olical/aniseed) (legacy) to
 [nfnl](https://github.com/Olical/nfnl). New tests will use
 [busted](https://lunarmodules.github.io/busted/).
+
+See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conversion-Guide).
                 
 | Item        |                                   |
 | :----       | :----                             |
