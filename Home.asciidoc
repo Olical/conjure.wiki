@@ -42,3 +42,4 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
 
  * https://github.com/Olical/conjure/wiki/Frequently-asked-questions[Frequently asked questions]
  * https://github.com/Olical/conjure/wiki/Outdated-sources[Content from previous versions]
+ * https://github.com/Olical/conjure/wiki/Convert-fennel-source-files-from-Aniseed-to-nfnl[Convert fennel source files from Aniseed to nfnl]
