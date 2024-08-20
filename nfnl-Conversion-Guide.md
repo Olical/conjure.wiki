@@ -29,10 +29,12 @@
   (defn- getpos [expr]                       | (fn getpos [expr]
   ```
 - Replace `defonce` with `local`.
+- Replace `def-` with `local` (private name; don't export).
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
   (defonce conjure-source-directory          | (local conjure-source-directory
+  (def- cats-and-dogs                        | (local cats-and-dogs
   ```
 - Replace `if-let` with a `let` and an `if`.
   ```
