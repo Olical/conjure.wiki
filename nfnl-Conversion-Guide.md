@@ -1,15 +1,19 @@
 @Olical suggested these guidelines to follow when converting Conjure source files from `Aniseed` to `nfnl`.
 
+See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) for the equivalent [Aniseed functions](https://github.com/Olical/aniseed/blob/master/doc/aniseed.txt).
+
 ## To translate source:
 
 - Replace `module` with calls to nfnl's autoload to load deps.
+  - Replace `conjure.aniseed.core` with `nfnl.core` (see [nfnl.core functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/core.md)).
+  - Replace `conjure.aniseed.string` with `nfnl.string` (see [nfnl.string functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/string.md)).
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
   (module conjure.buffer                     | (local {: autoload} (require :nfnl.module))
     {autoload {nvim conjure.aniseed.nvim     | (local nvim (autoload :conjure.aniseed.nvim))
-               a conjure.aniseed.core        | (local a (autoload :conjure.aniseed.core))
-               str conjure.aniseed.string    | ;; This might be removed because not needed.
+               a conjure.aniseed.core        | (local a (autoload :nfnl.core))
+               str conjure.aniseed.string    | (local str (autoload :nfnl.string))
                text conjure.text}})          | (local text (autoload :conjure.text))
   ```
 - Remove `import-macros` statements.
