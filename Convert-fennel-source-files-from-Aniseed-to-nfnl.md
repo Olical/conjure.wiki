@@ -11,9 +11,9 @@ This project is to convert the Conjure source and test files from using
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66               |
-| Legacy test | Number of files: 20               |
-| Busted test | Number of files: 4                |
+| Source      | Number of files: 66<br>Number converted: 6 |
+| Legacy test | Number of files: 20<br>Number converted: 3 |
+| Busted test | Number of files: 4 |
 
   Files are under the `fnl/conjure/` directory.                                    
                                                                                    
@@ -106,7 +106,7 @@ This project is to convert the Conjure source and test files from using
   - [ ] remote/transport/netrepl-test.fnl                                          
   - [ ] school-test.fnl                                                            
   - [ ] stack-test.fnl                                                             
-  -  ☒ test/buffer.fnl * Note: merged into fnl/conjure-spec/extract_spec.fnl*       
+  -  ☒ test/buffer.fnl *Note: merged into fnl/conjure-spec/extract_spec.fnl*       
   - [ ] text-test.fnl 
   ## New Busted/Luassert Test Files                                                
                                                                                    
