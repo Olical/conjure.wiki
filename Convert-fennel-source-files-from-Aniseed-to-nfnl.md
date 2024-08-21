@@ -13,7 +13,7 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 7 |
+| Source      | Number of files: 66<br>Number converted: 8 |
 | Legacy test | Number of files: 20<br>Number converted: 3 |
 | Busted test | Number of files: 5 |
 
@@ -45,7 +45,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] client/scheme/stdio.fnl
 - [ ] client/snd-s7/stdio.fnl
 - [ ] client/sql/stdio.fnl
-- [ ] client.fnl
+- [x] client.fnl
 - [ ] config.fnl
 - [ ] dynamic.fnl
 - [ ] editor.fnl
@@ -119,3 +119,4 @@ Files are under the `fnl/conjure-spec/` directory.
 - extract_spec.fnl
 - fs_spec.fnl
 - util_spec.fnl
+- uuid_spec.fnl
