@@ -66,13 +66,15 @@ stick with Aniseed for now.
   -------------------------------------------+------------------------------------------------
   *module*                                   |
   ```
-- Add a table at the bottom of the file to export anything public.
+- Add a table at the bottom of the file to export anything public. *NOTE: As recommended by https://fennel-lang.org/style.*
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
-                                             | {: form
+                                             | {
+                                             |  : form
                                              |  : prompt
-                                             |  : prompt-char}
+                                             |  : prompt-char
+                                             | }
   ```
   - `defn-` declares a private function so don't include them in the table.
 
