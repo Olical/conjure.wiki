@@ -2,11 +2,20 @@
 
 See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) for the equivalent [Aniseed functions](https://github.com/Olical/aniseed/blob/master/doc/aniseed.txt).
 
-## To translate source:
+## How to approach the nfnl conversion
+
+- Keep the use of Aniseed modules in the code for now.
+- Optionally, migrate to nfnl versions of the modules like str and core. If there are any issues then just
+stick with Aniseed for now.
+  - Can replace `conjure.aniseed.core` with `nfnl.core` (see [nfnl.core functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/core.md)).
+  - Can replace `conjure.aniseed.string` with `nfnl.string` (see [nfnl.string functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/string.md)).
+- This first pass aims to remove Aniseed for compiling Fennel into Lua. Completely dropping Aniseed will take more time to complete.
+  - Dropping Aniseed will require migrating to Neovim's built-in functions that were integrated from [nvim.lua](https://github.com/norcalli/nvim.lua) in 2019. `aniseed.nvim` provides the `nvim.lua` functions by being a wrapper over them.
+
+## Translate source
 
 - Replace `module` with calls to nfnl's autoload to load deps.
-  - Replace `conjure.aniseed.core` with `nfnl.core` (see [nfnl.core functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/core.md)).
-  - Replace `conjure.aniseed.string` with `nfnl.string` (see [nfnl.string functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/string.md)).
+
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
@@ -40,7 +49,7 @@ See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) 
   (defonce conjure-source-directory          | (local conjure-source-directory
   (def- cats-and-dogs                        | (local cats-and-dogs
   ```
-- Replace `if-let` with a `let` and an `if`.
+- *Optional:* Replace `if-let` with a `let` and an `if`. `nfnl.macros` provides the equivalent.
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
@@ -67,7 +76,7 @@ See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) 
   ```
   - `defn-` declares a private function so don't include them in the table.
 
-## To translate test files:
+## Translate test files
 
 - Create the equivalent of tests for `aniseed-legacy-tests/` in `fnl/conjure-spec/`.
 
@@ -75,7 +84,6 @@ See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) 
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
   `<module>-test.fnl`                        | `<module>_spec.fnl`
-  legacy-aniseed-tests/fnl/conjure/          |  fnl/conjure-spec/
   ```
 
 - Remove `module` and replace with `require`s for `plenary` and `busted`.
@@ -103,7 +111,7 @@ See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) 
     (t.pr= [] (fs.split-path ""))                          |   (assert.same [] (fs.split-path "")))
   ```
 
-## To run the new tests
+## Run the new tests
 
 - Run `scripts/setup-test-deps` to set up a hidden directory, `.test-config/`
   which acts as the test environment.
