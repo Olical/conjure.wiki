@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 6 |
+| Source      | Number of files: 66<br>Number converted: 7 |
 | Legacy test | Number of files: 20<br>Number converted: 3 |
-| Busted test | Number of files: 4 |
+| Busted test | Number of files: 5 |
 
 Files are under the `fnl/conjure/` directory.
 
@@ -84,7 +84,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] timer.fnl
 - [ ] tree-sitter.fnl
 - [x] util.fnl
-- [ ] uuid.fnl
+- [x] uuid.fnl
 
 ## Legacy Test Files                                         
 
