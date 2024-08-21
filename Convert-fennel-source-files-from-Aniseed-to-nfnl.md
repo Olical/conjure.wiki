@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 8 |
-| Legacy test | Number of files: 20<br>Number converted: 3 |
-| Busted test | Number of files: 5 |
+| Source      | Number of files: 66<br>Number converted: 8;  *PR #597: +4*|
+| Legacy test | Number of files: 20<br>Number converted: 3;  *PR #597: +2*|
+| Busted test | Number of files: 5;  *PR #597: +2*|
 
 Files are under the `fnl/conjure/` directory.
 
@@ -79,16 +79,18 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/transport/swank.fnl
 - [ ] school.fnl
 - [x] sponsors.fnl *NOTE: Doesn't use Aniseed.*
-- [ ] stack.fnl
-- [ ] text.fnl
-- [ ] timer.fnl
-- [ ] tree-sitter.fnl
+- [ ] stack.fnl *PR #597*
+- [ ] text.fnl *PR #597*
+- [ ] timer.fnl *PR #597*
+- [ ] tree-sitter.fnl *PR #597*
 - [x] util.fnl
 - [x] uuid.fnl
 
 ## Legacy Test Files                                         
 
 Files are under the `legacy-aniseed-tests/fnl/conjure/` directory.
+
+These will have new test created instead of being converted.
 
 - [ ] client/clojure/nrepl/action-test.fnl
 - [ ] client/clojure/nrepl/auto-repl-test.fnl
@@ -107,9 +109,9 @@ Files are under the `legacy-aniseed-tests/fnl/conjure/` directory.
 - [ ] remote/transport/elisp-test.fnl
 - [ ] remote/transport/netrepl-test.fnl
 - [ ] school-test.fnl
-- [ ] stack-test.fnl
+- [ ] stack-test.fnl *PR #597*
 -  ☒ test/buffer.fnl *Note: merged into fnl/conjure-spec/extract_spec.fnl*
-- [ ] text-test.fnl
+- [ ] text-test.fnl *PR #597*
 
 ## New Busted/Luassert Test Files
 
@@ -118,5 +120,7 @@ Files are under the `fnl/conjure-spec/` directory.
 - bridge_spec.fnl
 - extract_spec.fnl
 - fs_spec.fnl
+- text_spec.fnl *PR #597*
+- stack_spec.fnl *PR #597*
 - util_spec.fnl
 - uuid_spec.fnl
