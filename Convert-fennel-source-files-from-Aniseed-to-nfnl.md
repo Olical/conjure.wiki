@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 13|
-| Legacy test | Number of files: 20<br>Number converted: 5|
-| Busted test | Number of files: 8|
+| Source      | Number of files: 66<br>Number converted: 13; *PR #598: 9*|
+| Legacy test | Number of files: 20<br>Number converted: 5; *PR #598: 4*|
+| Busted test | Number of files: 8;  *PR #598: 4*|
 
 Files are under the `fnl/conjure/` directory.
 
@@ -49,21 +49,21 @@ Files are under the `fnl/conjure/` directory.
 - [ ] config.fnl
 - [ ] dynamic.fnl
 - [ ] editor.fnl
-- [ ] eval.fnl
+- [ ] eval.fnl *PR #598*
 - [x] event.fnl
 - [ ] extract/searchpair.fnl
 - [x] extract.fnl
 - [x] fs.fnl
-- [ ] hook.fnl
-- [ ] inline.fnl
-- [ ] linked-list.fnl
+- [ ] hook.fnl *PR #598*
+- [ ] inline.fnl *PR #598*
+- [ ] linked-list.fnl *PR #598*
 - [ ] log.fnl
 - [ ] macros.fnl
-- [ ] main.fnl
+- [ ] main.fnl *PR #598*
 - [ ] mapping.fnl
 - [ ] net.fnl
-- [ ] process.fnl
-- [ ] promise.fnl
+- [ ] process.fnl *PR #598*
+- [ ] promise.fnl *PR #598*
 - [ ] remote/netrepl.fnl
 - [ ] remote/nrepl.fnl
 - [ ] remote/socket.fnl
@@ -77,7 +77,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/transport/elisp.fnl
 - [ ] remote/transport/netrepl.fnl
 - [ ] remote/transport/swank.fnl
-- [ ] school.fnl
+- [ ] school.fnl *PR #598*
 - [x] sponsors.fnl *NOTE: Doesn't use Aniseed.*
 - [x] stack.fnl
 - [x] text.fnl
@@ -90,7 +90,7 @@ Files are under the `fnl/conjure/` directory.
 
 Files are under the `legacy-aniseed-tests/fnl/conjure/` directory.
 
-These will have new test created instead of being converted.
+These will be converted to busted tests.
 
 - [ ] client/clojure/nrepl/action-test.fnl
 - [ ] client/clojure/nrepl/auto-repl-test.fnl
@@ -99,16 +99,16 @@ These will have new test created instead of being converted.
 - [ ] dynamic-test.fnl
 - [x] extract-test.fnl
 - [x] fs-test.fnl
-- [ ] linked-list-test.fnl
-- [ ] process-test.fnl
-- [ ] promise-test.fnl
+- [ ] linked-list-test.fnl *PR #598*
+- [ ] process-test.fnl *PR #598*
+- [ ] promise-test.fnl *PR #598*
 - [ ] remote/stdio-test.fnl
 - [ ] remote/stdio2-test.fnl
 - [ ] remote/transport/base64-test.fnl
 - [ ] remote/transport/bencode-test.fnl
 - [ ] remote/transport/elisp-test.fnl
 - [ ] remote/transport/netrepl-test.fnl
-- [ ] school-test.fnl
+- [ ] school-test.fnl *PR #598*
 - [x] stack-test.fnl
 - [x] test/buffer.fnl *See conjure-spec/util.fnl*
 - [x] text-test.fnl
@@ -120,6 +120,10 @@ Files are under the `fnl/conjure-spec/` directory.
 - bridge_spec.fnl
 - extract_spec.fnl
 - fs_spec.fnl
+- linked-list_spec.fnl *PR #598*
+- process_spec.fnl *PR #598*
+- promise_spec.fnl *PR #598*
+- school_spec.fnl *PR #598*
 - text_spec.fnl
 - stack_spec.fnl
 - util.fnl *Replaces legacy-aniseed-tests/fnl/conjure/test/buffer.fnl*
