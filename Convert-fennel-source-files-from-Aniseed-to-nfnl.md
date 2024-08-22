@@ -1,6 +1,6 @@
 # Files to Convert to nfnl                                                           
                                                                                        
-Last update: *08/19/2024*                                                            
+Last update: *08/22/2024*                                                            
                                                                                        
 This project is to convert the Conjure source and test files from using
 [Aniseed](https://github.com/Olical/aniseed) (legacy) to
@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 8;  *PR #597: +4*|
-| Legacy test | Number of files: 20<br>Number converted: 3;  *PR #597: +2*|
-| Busted test | Number of files: 5;  *PR #597: +2*|
+| Source      | Number of files: 66<br>Number converted: 13|
+| Legacy test | Number of files: 20<br>Number converted: 5|
+| Busted test | Number of files: 8|
 
 Files are under the `fnl/conjure/` directory.
 
@@ -79,10 +79,10 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/transport/swank.fnl
 - [ ] school.fnl
 - [x] sponsors.fnl *NOTE: Doesn't use Aniseed.*
-- [ ] stack.fnl *PR #597*
-- [ ] text.fnl *PR #597*
-- [ ] timer.fnl *PR #597*
-- [ ] tree-sitter.fnl *PR #597*
+- [x] stack.fnl
+- [x] text.fnl
+- [x] timer.fnl
+- [x] tree-sitter.fnl
 - [x] util.fnl
 - [x] uuid.fnl
 
@@ -109,9 +109,9 @@ These will have new test created instead of being converted.
 - [ ] remote/transport/elisp-test.fnl
 - [ ] remote/transport/netrepl-test.fnl
 - [ ] school-test.fnl
-- [ ] stack-test.fnl *PR #597*
--  ☒ test/buffer.fnl *Note: merged into fnl/conjure-spec/extract_spec.fnl*
-- [ ] text-test.fnl *PR #597*
+- [x] stack-test.fnl
+- [x] test/buffer.fnl *See conjure-spec/util.fnl*
+- [x] text-test.fnl
 
 ## New Busted/Luassert Test Files
 
@@ -120,7 +120,8 @@ Files are under the `fnl/conjure-spec/` directory.
 - bridge_spec.fnl
 - extract_spec.fnl
 - fs_spec.fnl
-- text_spec.fnl *PR #597*
-- stack_spec.fnl *PR #597*
+- text_spec.fnl
+- stack_spec.fnl
+- util.fnl *Replaces legacy-aniseed-tests/fnl/conjure/test/buffer.fnl*
 - util_spec.fnl
 - uuid_spec.fnl
