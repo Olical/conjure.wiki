@@ -13,7 +13,7 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 26|
+| Source      | Number of files: 66<br>Number converted: 26; *PR #599: 2)|
 | Legacy test | Number of files: 20<br>Number converted: 9|
 | Busted test | Number of files: 12|
 
@@ -44,7 +44,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] client/rust/evcxr.fnl
 - [ ] client/scheme/stdio.fnl
 - [ ] client/snd-s7/stdio.fnl
-- [ ] client/sql/stdio.fnl
+- [ ] client/sql/stdio.fnl *PR #599*
 - [x] client.fnl
 - [ ] config.fnl
 - [ ] dynamic.fnl
@@ -67,7 +67,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/netrepl.fnl
 - [ ] remote/nrepl.fnl
 - [ ] remote/socket.fnl
-- [ ] remote/stdio-rt.fnl
+- [ ] remote/stdio-rt.fnl *PR #599*
 - [ ] remote/stdio.fnl
 - [ ] remote/stdio2.fnl
 - [ ] remote/swank.fnl
