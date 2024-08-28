@@ -1,6 +1,6 @@
 # Files to Convert to nfnl                                                           
                                                                                        
-Last update: *08/25/2024*                                                            
+Last update: *08/27/2024*                                                            
                                                                                        
 This project is to convert the Conjure source and test files from using
 [Aniseed](https://github.com/Olical/aniseed) (legacy) to
@@ -13,7 +13,7 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 26; *PR #599: 2)|
+| Source      | Number of files: 66<br>Number converted: 28; *PR #600: 7)|
 | Legacy test | Number of files: 20<br>Number converted: 9|
 | Busted test | Number of files: 12|
 
@@ -32,19 +32,19 @@ Files are under the `fnl/conjure/` directory.
 - [ ] client/common-lisp/swank.fnl
 - [ ] client/fennel/aniseed.fnl
 - [ ] client/fennel/stdio.fnl
-- [ ] client/guile/nrepl.fnl
+- [ ] client/guile/nrepl.fnl *PR #600*
 - [ ] client/guile/socket.fnl
-- [ ] client/hy/stdio.fnl
+- [ ] client/hy/stdio.fnl *PR #600*
 - [ ] client/janet/netrepl.fnl
-- [ ] client/janet/stdio.fnl
-- [ ] client/julia/stdio.fnl
+- [ ] client/janet/stdio.fnl *PR #600*
+- [ ] client/julia/stdio.fnl *PR #600*
 - [ ] client/lua/neovim.fnl
-- [ ] client/python/stdio.fnl
+- [ ] client/python/stdio.fnl *PR #600*
 - [x] client/racket/stdio.fnl
 - [ ] client/rust/evcxr.fnl
-- [ ] client/scheme/stdio.fnl
-- [ ] client/snd-s7/stdio.fnl
-- [ ] client/sql/stdio.fnl *PR #599*
+- [ ] client/scheme/stdio.fnl *PR #600*
+- [ ] client/snd-s7/stdio.fnl *PR #600*
+- [x] client/sql/stdio.fnl
 - [x] client.fnl
 - [ ] config.fnl
 - [ ] dynamic.fnl
@@ -67,7 +67,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/netrepl.fnl
 - [ ] remote/nrepl.fnl
 - [ ] remote/socket.fnl
-- [ ] remote/stdio-rt.fnl *PR #599*
+- [x] remote/stdio-rt.fnl
 - [ ] remote/stdio.fnl
 - [ ] remote/stdio2.fnl
 - [ ] remote/swank.fnl
