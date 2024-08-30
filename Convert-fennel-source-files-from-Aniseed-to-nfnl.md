@@ -1,6 +1,6 @@
 # Files to Convert to nfnl                                                           
                                                                                        
-Last update: *08/27/2024*                                                            
+Last update: *08/30/2024*                                                            
                                                                                        
 This project is to convert the Conjure source and test files from using
 [Aniseed](https://github.com/Olical/aniseed) (legacy) to
@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 28; *PR #600: 7)|
+| Source      | Number of files: 66<br>Number converted: 36|
 | Legacy test | Number of files: 20<br>Number converted: 9|
-| Busted test | Number of files: 12|
+| Busted test | Number of files: 14|
 
 Files are under the `fnl/conjure/` directory.
 
@@ -32,21 +32,21 @@ Files are under the `fnl/conjure/` directory.
 - [ ] client/common-lisp/swank.fnl
 - [ ] client/fennel/aniseed.fnl
 - [ ] client/fennel/stdio.fnl
-- [ ] client/guile/nrepl.fnl *PR #600*
+- [x] client/guile/nrepl.fnl
 - [ ] client/guile/socket.fnl
-- [ ] client/hy/stdio.fnl *PR #600*
+- [x] client/hy/stdio.fnl
 - [ ] client/janet/netrepl.fnl
-- [ ] client/janet/stdio.fnl *PR #600*
-- [ ] client/julia/stdio.fnl *PR #600*
+- [x] client/janet/stdio.fnl
+- [x] client/julia/stdio.fnl
 - [ ] client/lua/neovim.fnl
-- [ ] client/python/stdio.fnl *PR #600*
+- [x] client/python/stdio.fnl
 - [x] client/racket/stdio.fnl
 - [ ] client/rust/evcxr.fnl
-- [ ] client/scheme/stdio.fnl *PR #600*
-- [ ] client/snd-s7/stdio.fnl *PR #600*
+- [x] client/scheme/stdio.fnl
+- [x] client/snd-s7/stdio.fnl
 - [x] client/sql/stdio.fnl
 - [x] client.fnl
-- [ ] config.fnl
+- [x] config.fnl
 - [ ] dynamic.fnl
 - [ ] editor.fnl
 - [x] eval.fnl
@@ -119,6 +119,7 @@ Files are under the `fnl/conjure-spec/` directory.
 
 - bridge_spec.fnl
 - client_spec.fnl
+- config_spec.fnl
 - extract_spec.fnl
 - fs_spec.fnl
 - linked-list_spec.fnl
