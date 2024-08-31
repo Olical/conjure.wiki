@@ -104,6 +104,7 @@ stick with Aniseed for now.
 - Replace `deftest` with `describe`.
 - Replace `t.=` with `assert.are.equals`.
 - Replace `t.pr=` with `assert.same`.
+- Replace `t.ok?` with `assert.is_true`.
   ```
   Legacy                                                   | Busted
   ---------------------------------------------------------+------------------------------------------------
