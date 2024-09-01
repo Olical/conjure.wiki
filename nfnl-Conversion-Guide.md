@@ -1,4 +1,5 @@
-@Olical suggested these guidelines to follow when converting Conjure source files from `Aniseed` to `nfnl`.
+
+These guidelines (as suggested by @Olical) should be useful when converting Conjure source files from `Aniseed` to `nfnl` on the `nfnl-migration` branch.
 
 See the [nfnl API docs](https://github.com/Olical/nfnl/tree/main/docs/api/nfnl) for the equivalent [Aniseed functions](https://github.com/Olical/aniseed/blob/master/doc/aniseed.txt).
 
@@ -11,6 +12,32 @@ stick with Aniseed for now.
   - Can replace `conjure.aniseed.string` with `nfnl.string` (see [nfnl.string functions](https://github.com/Olical/nfnl/blob/main/docs/api/nfnl/string.md)).
 - This first pass aims to remove Aniseed for compiling Fennel into Lua. Completely dropping Aniseed will take more time to complete.
   - Dropping Aniseed will require migrating to Neovim's built-in functions that were integrated from [nvim.lua](https://github.com/norcalli/nvim.lua) in 2019. `aniseed.nvim` provides the `nvim.lua` functions by being a wrapper over them.
+- Beware that `busted` tests may blow up without any helpful error messages. This can be triggered by not returning `nil` in the tail position of your test function. This is caused by the assertion returning a non-nil value.
+  - Here's an example of the test output:
+  ```
+    ║Success ||      conjure.dynamic type-guard                                
+    ║Fail    ||      conjure.dynamic type-guard                                
+    ║            error in error handling                                       
+    ║                                                                          
+    ║Success:        13                                                        
+    ║Failed :        1                                                         
+    ║Errors :        0 
+  ```
+  - Here's an example of returning `nil` from a test function:
+  ```
+  (describe "current-client-module-name"                                       
+    (fn []                                                                     
+      (describe "with-filetype"                                                
+        (fn []                                                                 
+          (it "returns the fennel module when we're in a fennel file"          
+            (fn []                                                             
+              ;; Error in error handling?                                      
+              (assert.same                                                     
+                {:filetype "fennel"                                            
+                 :module-name "conjure.client.fennel.aniseed"}                 
+                (client.with-filetype "fennel" #(client.current-client-module-name)))
+              nil))))))
+  ```
 
 ## Translate source
 
@@ -70,17 +97,14 @@ stick with Aniseed for now.
   ```
   Legacy                                     | Busted
   -------------------------------------------+------------------------------------------------
-                                             | {
-                                             |  : form
+                                             | {: form
                                              |  : prompt
-                                             |  : prompt-char
-                                             | }
+                                             |  : prompt-char}
   ```
-  - `defn-` declares a private function so don't include them in the table.
 
 ## Translate test files
 
-- Create the equivalent of tests for `aniseed-legacy-tests/` in `fnl/conjure-spec/`.
+- Create the equivalent of tests for `aniseed-legacy-tests/` in `fnl/conjure-spec/`. However, don't convert the legacy tests.
 
   ```
   Legacy                                     | Busted
@@ -104,7 +128,7 @@ stick with Aniseed for now.
 - Replace `deftest` with `describe`.
 - Replace `t.=` with `assert.are.equals`.
 - Replace `t.pr=` with `assert.same`.
-- Replace `t.ok?` with `assert.is_true`.
+- Replace `t.ok?` with `assert.is_true`. You may need to look closely at what the legacy test is trying to do to determine if this is appropriate.
   ```
   Legacy                                                   | Busted
   ---------------------------------------------------------+------------------------------------------------
@@ -132,3 +156,4 @@ stick with Aniseed for now.
   ```
   :PlenaryBustedFile lua/conjure-spec/fs_spec.lua
   ```
+- If you're dog-fooding (using the `nfnl-migration` branch with your working Neovim config), be sure to restart your Neovim or start a new one in another terminal or command window. This ensures that the newly compiled Lua files will be used when running the `busted` tests.
