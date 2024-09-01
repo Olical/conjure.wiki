@@ -1,6 +1,6 @@
 # Files to Convert to nfnl                                                           
                                                                                        
-Last update: *08/30/2024*                                                            
+Last update: *08/31/2024*                                                            
                                                                                        
 This project is to convert the Conjure source and test files from using
 [Aniseed](https://github.com/Olical/aniseed) (legacy) to
@@ -13,9 +13,9 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 36|
-| Legacy test | Number of files: 20<br>Number converted: 9|
-| Busted test | Number of files: 14|
+| Source      | Number of files: 66<br>Number converted: 41|
+| Legacy test | Number of files: 20<br>Number converted: 12|
+| Busted test | Number of files: 17|
 
 Files are under the `fnl/conjure/` directory.
 
@@ -31,7 +31,7 @@ Files are under the `fnl/conjure/` directory.
 - [ ] client/clojure/nrepl/ui.fnl
 - [ ] client/common-lisp/swank.fnl
 - [ ] client/fennel/aniseed.fnl
-- [ ] client/fennel/stdio.fnl
+- [x] client/fennel/stdio.fnl
 - [x] client/guile/nrepl.fnl
 - [ ] client/guile/socket.fnl
 - [x] client/hy/stdio.fnl
@@ -68,12 +68,12 @@ Files are under the `fnl/conjure/` directory.
 - [ ] remote/nrepl.fnl
 - [ ] remote/socket.fnl
 - [x] remote/stdio-rt.fnl
-- [ ] remote/stdio.fnl
+- [x] remote/stdio.fnl
 - [ ] remote/stdio2.fnl
 - [ ] remote/swank.fnl
-- [ ] remote/transport/base64.fnl
-- [ ] remote/transport/bencode/impl.fnl
-- [ ] remote/transport/bencode/init.fnl
+- [x] remote/transport/base64.fnl
+- [x] remote/transport/bencode/impl.fnl *NOTE: Doesn't use Aniseed.*
+- [x] remote/transport/bencode/init.fnl
 - [ ] remote/transport/elisp.fnl
 - [ ] remote/transport/netrepl.fnl
 - [ ] remote/transport/swank.fnl
@@ -102,10 +102,10 @@ These will be converted to busted tests.
 - [x] linked-list-test.fnl
 - [x] process-test.fnl
 - [x] promise-test.fnl
-- [ ] remote/stdio-test.fnl
+- [x] remote/stdio-test.fnl
 - [ ] remote/stdio2-test.fnl
-- [ ] remote/transport/base64-test.fnl
-- [ ] remote/transport/bencode-test.fnl
+- [x] remote/transport/base64-test.fnl
+- [x] remote/transport/bencode-test.fnl
 - [ ] remote/transport/elisp-test.fnl
 - [ ] remote/transport/netrepl-test.fnl
 - [x] school-test.fnl
@@ -125,9 +125,12 @@ Files are under the `fnl/conjure-spec/` directory.
 - linked-list_spec.fnl
 - process_spec.fnl
 - promise_spec.fnl
+- remote/stdio_spec.fnl
+- remote/transport/base64_spec.fnl
+- remote/transport/bencode_spec.fnl
 - school_spec.fnl
-- text_spec.fnl
 - stack_spec.fnl
+- text_spec.fnl
 - util.fnl *Replaces legacy-aniseed-tests/fnl/conjure/test/buffer.fnl*
 - util_spec.fnl
 - uuid_spec.fnl
