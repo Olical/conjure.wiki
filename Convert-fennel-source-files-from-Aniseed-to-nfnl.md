@@ -13,45 +13,45 @@ See the [nfnl Conversion Guide](https://github.com/Olical/conjure/wiki/nfnl-Conv
 | :----       | :----                             |
 | Repo        | https://github.com/Olical/conjure |
 | Branch      | nfnl-migration                    |
-| Source      | Number of files: 66<br>Number converted: 41; *PR #601: 6|
-| Legacy test | Number of files: 20<br>Number converted: 12; *PR #601: 2|
-| Busted test | Number of files: 17; *PR #601: 2|
+| Source      | Number of files: 66<br>Number converted: 49; *PR #603: 17|
+| Legacy test | Number of files: 20<br>Number converted: 15; *PR #603: 5|
+| Busted test | Number of files: 19; *PR #603: 5|
 
 Files are under the `fnl/conjure/` directory.
 
 - [x] bridge.fnl
 - [x] buffer.fnl
-- [ ] client/clojure/nrepl/action.fnl
-- [ ] client/clojure/nrepl/auto-repl.fnl
-- [ ] client/clojure/nrepl/debugger.fnl
-- [ ] client/clojure/nrepl/init.fnl
-- [ ] client/clojure/nrepl/parse.fnl
-- [ ] client/clojure/nrepl/server.fnl
-- [ ] client/clojure/nrepl/state.fnl
-- [ ] client/clojure/nrepl/ui.fnl
-- [ ] client/common-lisp/swank.fnl *PR #601*
-- [ ] client/fennel/aniseed.fnl
+- [ ] client/clojure/nrepl/action.fnl *PR #603*
+- [ ] client/clojure/nrepl/auto-repl.fnl *PR #603*
+- [ ] client/clojure/nrepl/debugger.fnl *PR #603*
+- [ ] client/clojure/nrepl/init.fnl *PR #603*
+- [ ] client/clojure/nrepl/parse.fnl *PR #603*
+- [ ] client/clojure/nrepl/server.fnl *PR #603*
+- [ ] client/clojure/nrepl/state.fnl *PR #603*
+- [ ] client/clojure/nrepl/ui.fnl *PR #603*
+- [x] client/common-lisp/swank.fnl
+- [x] client/fennel/aniseed.fnl
 - [x] client/fennel/stdio.fnl
 - [x] client/guile/nrepl.fnl
-- [ ] client/guile/socket.fnl
+- [ ] client/guile/socket.fnl *PR #603*
 - [x] client/hy/stdio.fnl
-- [ ] client/janet/netrepl.fnl
+- [ ] client/janet/netrepl.fnl *PR #603*
 - [x] client/janet/stdio.fnl
 - [x] client/julia/stdio.fnl
-- [ ] client/lua/neovim.fnl
+- [ ] client/lua/neovim.fnl *PR #603*
 - [x] client/python/stdio.fnl
 - [x] client/racket/stdio.fnl
-- [ ] client/rust/evcxr.fnl
+- [ ] client/rust/evcxr.fnl *PR #603*
 - [x] client/scheme/stdio.fnl
 - [x] client/snd-s7/stdio.fnl
 - [x] client/sql/stdio.fnl
 - [x] client.fnl
 - [x] config.fnl
-- [ ] dynamic.fnl *PR #601*
-- [ ] editor.fnl *PR #601*
+- [x] dynamic.fnl
+- [x] editor.fnl
 - [x] eval.fnl
 - [x] event.fnl
-- [ ] extract/searchpair.fnl
+- [x] extract/searchpair.fnl
 - [x] extract.fnl
 - [x] fs.fnl
 - [x] hook.fnl
@@ -64,19 +64,19 @@ Files are under the `fnl/conjure/` directory.
 - [x] net.fnl
 - [x] process.fnl
 - [x] promise.fnl
-- [ ] remote/netrepl.fnl
-- [ ] remote/nrepl.fnl
-- [ ] remote/socket.fnl
+- [ ] remote/netrepl.fnl *PR #603*
+- [ ] remote/nrepl.fnl *PR #603*
+- [ ] remote/socket.fnl *PR #603*
 - [x] remote/stdio-rt.fnl
 - [x] remote/stdio.fnl
-- [ ] remote/stdio2.fnl *PR #601*
-- [ ] remote/swank.fnl *PR #601*
+- [x] remote/stdio2.fnl
+- [x] remote/swank.fnl
 - [x] remote/transport/base64.fnl
 - [x] remote/transport/bencode/impl.fnl *NOTE: Doesn't use Aniseed.*
 - [x] remote/transport/bencode/init.fnl
-- [ ] remote/transport/elisp.fnl
-- [ ] remote/transport/netrepl.fnl
-- [ ] remote/transport/swank.fnl *PR #601*
+- [ ] remote/transport/elisp.fnl *PR #603*
+- [ ] remote/transport/netrepl.fnl *PR #603*
+- [x] remote/transport/swank.fnl
 - [x] school.fnl
 - [x] sponsors.fnl *NOTE: Doesn't use Aniseed.*
 - [x] stack.fnl
@@ -92,22 +92,22 @@ Files are under the `legacy-aniseed-tests/fnl/conjure/` directory.
 
 These will be converted to busted tests.
 
-- [ ] client/clojure/nrepl/action-test.fnl
-- [ ] client/clojure/nrepl/auto-repl-test.fnl
-- [ ] client/clojure/nrepl/init-test.fnl
-- [ ] client/fennel/aniseed-test.fnl
-- [ ] dynamic-test.fnl *PR #601*
+- [ ] client/clojure/nrepl/action-test.fnl *PR #603*
+- [ ] client/clojure/nrepl/auto-repl-test.fnl *PR #603*
+- [ ] client/clojure/nrepl/init-test.fnl *PR #603*
+- [x] client/fennel/aniseed-test.fnl
+- [x] dynamic-test.fnl
 - [x] extract-test.fnl
 - [x] fs-test.fnl
 - [x] linked-list-test.fnl
 - [x] process-test.fnl
 - [x] promise-test.fnl
 - [x] remote/stdio-test.fnl
-- [ ] remote/stdio2-test.fnl *PR #601*
+- [x] remote/stdio2-test.fnl
 - [x] remote/transport/base64-test.fnl
 - [x] remote/transport/bencode-test.fnl
-- [ ] remote/transport/elisp-test.fnl
-- [ ] remote/transport/netrepl-test.fnl
+- [ ] remote/transport/elisp-test.fnl *PR #603*
+- [ ] remote/transport/netrepl-test.fnl *PR #603*
 - [x] school-test.fnl
 - [x] stack-test.fnl
 - [x] test/buffer.fnl *See conjure-spec/util.fnl*
@@ -118,18 +118,23 @@ These will be converted to busted tests.
 Files are under the `fnl/conjure-spec/` directory.
 
 - bridge_spec.fnl
+- client/clojure/nrepl/action_spec.fnl *PR #603*
+- client/clojure/nrepl/auto-repl_spec.fnl *PR #603*
+- client/clojure/nrepl/init_spec.fnl *PR #603*
 - client_spec.fnl
 - config_spec.fnl
-- dynamic_spec.fnl *PR #601*
+- dynamic_spec.fnl
 - extract_spec.fnl
 - fs_spec.fnl
 - linked-list_spec.fnl
 - process_spec.fnl
 - promise_spec.fnl
 - remote/stdio_spec.fnl
-- remote/stdio2_spec.fnl *PR #601*
+- remote/stdio2_spec.fnl
 - remote/transport/base64_spec.fnl
 - remote/transport/bencode_spec.fnl
+- remote/transport/elisp_spec.fnl *PR #603*
+- remote/transport/netrepl_spec.fnl *PR #603*
 - school_spec.fnl
 - stack_spec.fnl
 - text_spec.fnl
