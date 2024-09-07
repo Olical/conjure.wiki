@@ -1,3 +1,8 @@
+Last update: *09/07/2024*                                                            
+
+**This work was merged into the `nfnl-migration` branch and renamed to the `main` branch. See [Discussion #605](https://github.com/Olical/conjure/discussions/605).**
+
+***
 
 These guidelines (as suggested by @Olical) should be useful when converting Conjure source files from `Aniseed` to `nfnl` on the `nfnl-migration` branch.
 
