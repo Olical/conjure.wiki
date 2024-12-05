@@ -23,7 +23,7 @@ If you're unsure how to evaluate things with Conjure, please refer to `:help con
 To use the Scheme client with Chicken scheme you need to set the following command string and prompt pattern:
 
 ```viml
-# In Chicken 5.4+ you may need to remove the `-quiet` arg for it to work with Conjure.
+" In Chicken 5.4+ you may need to remove the `-quiet` arg for it to work with Conjure.
 let g:conjure#client#scheme#stdio#command = "csi -quiet -:c"
 let g:conjure#client#scheme#stdio#prompt_pattern = "\n-#;%d-> "
 let g:conjure#client#scheme#stdio#value_prefix_pattern = v:false
