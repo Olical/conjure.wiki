@@ -25,6 +25,7 @@ To use the Scheme client with Chicken scheme you need to set the following comma
 ```viml
 let g:conjure#client#scheme#stdio#command = "csi -quiet -:c"
 let g:conjure#client#scheme#stdio#prompt_pattern = "\n-#;%d-> "
+let g:conjure#client#scheme#stdio#value_prefix_pattern = v:false
 ```
 
 == Chez Scheme
