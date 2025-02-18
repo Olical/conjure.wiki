@@ -67,3 +67,7 @@ lein repl
 Now open any `.clj` or `.cljc` file and start evaluating! It will automatically connect to the correct host and port as you open a source file, provided `.nrepl-port` was created when you started your REPL (this _should_ be the case). If not, you can either create that file yourself or use `:ConjureConnect [port]` to get started. Note that `.nrepl-port` is in the working directory that you ran clj nrepl.cmdline from, so start nvim in that directory.
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-clojure-nrepl` and `:ConjureSchool` (an interactive tutorial).
+
+== Troubleshooting: interactive programs (stdin)
+
+Asking for user input with `(read-line)` might not work with the default session as it does NOT work correctly with the `need-input` operation. Hit <prefix>sQ to quit ALL nREPL sessions, Conjure will automatically make a new one) that will be set up correctly to prompt for the `need-input` operation. 
