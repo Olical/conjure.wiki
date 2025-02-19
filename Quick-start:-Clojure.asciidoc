@@ -70,4 +70,4 @@ If you're unsure how to evaluate things with Conjure, please refer to `:help con
 
 == Troubleshooting: interactive programs (stdin)
 
-Asking for user input with `(read-line)` might not work with the default session as it does NOT work correctly with the `need-input` operation. Hit <prefix>sQ to quit ALL nREPL sessions, Conjure will automatically make a new one) that will be set up correctly to prompt for the `need-input` operation. 
+Asking for user input with `(read-line)` might not work with the default session as it does NOT work correctly with the `need-input` operation. Hit `<prefix>sQ` to quit ALL nREPL sessions, Conjure will automatically make a new one) that will be set up correctly to prompt for the `need-input` operation. 
