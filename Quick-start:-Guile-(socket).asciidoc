@@ -1,13 +1,5 @@
 > https://www.gnu.org/software/guile/[Guile] is designed to help programmers create flexible applications that can be extended by users or other programmers with plug-ins, modules, or scripts.
 
-Conjure connects to a running Guile REPL through a socket file you must specify.
-
-The default Scheme filetype client is `conjure.client.mit-scheme.stdio`, to use this client instead you must override the configuration.
-
-[source,viml]
-----
-let g:conjure#filetype#scheme = "conjure.client.guile.socket"
-----
 
 == Prerequisites
 
@@ -16,9 +8,28 @@ let g:conjure#filetype#scheme = "conjure.client.guile.socket"
  * Install the https://github.com/Olical/conjure#installation[Conjure] plugin.
  * https://www.gnu.org/software/guile/[Guile] - version 2.0 minimum, 3.0 or later preferred.
 
+== Configure the Conjure Guile client
+
+The default Scheme filetype client is `conjure.client.mit-scheme.stdio`, to use the Guile client, you must override the configuration.
+
+[source,viml]
+----
+let g:conjure#filetype#scheme = "conjure.client.guile.socket"
+----
+
+Conjure connects to a running Guile REPL through a domain socket file you must specify.
+
+[source,viml]
+----
+let g:conjure#client#guile#socket#pipename = "/path/to/socket/file"
+----
+
+
 == Start a REPL
 
-First, you need to start your Guile REPL and give it a path to a socket file, this path has to be absolute as far as I can tell. Here's a script that starts a REPL and places the `.socket` file in your current repository then cleans up after it exits.
+Start your Guile REPL by passing it a path to a domain socket file. This path must be the full pathname according to the [Guile Reference Manual](https://www.gnu.org/software/guile/manual/guile.html).
+
+Here's a script that starts a REPL and places the domain socket file in your current Git repository then cleans up after it exits.
 
 [source,bash]
 ----
@@ -34,13 +45,13 @@ rm $SOCKET
 
 == Connecting to your REPL
 
-Open up a `.scm` file of your choosing and use `:ConjureConnect [path to .socket file]`. This path can be relative, unlike the one passed to `guile` itself. You should now be connected and ready to start evaluating code!
+Open up a `.scm` file of your choosing and use `<localleader>cc` or `:ConjureConnect`. 
+
+== Using Conjure
 
 If you're unsure how to evaluate things with Conjure, please refer to `:help conjure`, `:help conjure-client-guile-socket` and `:ConjureSchool` (an interactive tutorial).
 
-== Connecting automatically
-
-If you set the `g:conjure#client#guile#socket#pipename` variable to a socket file path then Conjure will attempt to connect to that socket file automatically when you first open a `.scm` file.
+== Per-project configuration
 
 You can configure this using a plugin to manage per-project configuration. For example, you'd configure this with https://github.com/Olical/nvim-local-fennel[nvim-local-fennel] by placing the following code in `.lnvim.fnl`.
 
@@ -59,4 +70,7 @@ Which would be the following in VimScript.
 let g:conjure#client#guile#socket#pipename = "guile-repl.socket"
 ----
 
-Now all you have to do is open a `.scm` file with your REPL running in the background. This will also be used when executing the `<prefix>cc` mapping, which is useful if you set this up _after_ opening Neovim.
+
+== Connecting automatically
+
+The Conjure Guile client will **not** connect automatically. You must use `<localleader>cc` or `:ConjureConnect`.
