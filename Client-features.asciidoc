@@ -161,9 +161,13 @@ Once again, a similar story! Your `doc-str` function is given some `opts` which 
 
 Your client module needs to contain a `completions` function for this to work, it'll be given another `opts` table with a `prefix` string inside it, that's the prefix you're trying to find and list results for. The results you're returning should fit the format of any Neovim omnicompletion function which is well documented and standardise.
 
+On the `REPL` side of things, a completion function should called by the client to provide possible candidates. This may be provided out-of-the-box for some language `REPL`s or may need to be an installed module.
+
 There's nothing special here, it's a normal omnicompletion function except you're called automatically when required, possibly part of an async completion system (all managed for you!) and you're given more context to work with. So a bunch of the hard steps are done for you, you just have to turn a prefix string into a list of omnicompletion compatible results. Conjure handles the rest of the plumbing.
 
 The https://github.com/Olical/conjure/blob/842c81892648de759e639ad2d395757b98be06d5/fnl/conjure/client/fennel/aniseed.fnl#L194-L248[Aniseed client is a good example of this system] despite it's complexities. It's doing a lot of work to evaluate chunks of code to attempt to pull values out of the local scope and peek into tables to get their keys but I think it'll show you everything that needs to be done.
+
+When a Conjure client doesn't provide this feature, you can configure Neovim to use an `LSP` server for the language that they work with.
 
 === Form node
 
