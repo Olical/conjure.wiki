@@ -12,6 +12,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/Olical/conjure/wiki/Quick-start:-Guile-(socket)[Guile (socket)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Hy-(stdio)[Hy (stdio)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Janet-(netrepl)[Janet (netrepl)]
+ * https://github.com/Olical/conjure/wiki/Quick-start:-JavaScript-(stdio)[JavaScript (stdio)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Julia-(stdio)[Julia (stdio)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Lua-(neovim)[Lua (neovim)]
  * https://github.com/Olical/conjure/wiki/Quick-start:-Python-(stdio)[Python (stdio)]
