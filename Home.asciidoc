@@ -39,6 +39,7 @@ Welcome to the Conjure wiki! Here you can find help and guides maintained by mys
  * https://github.com/Olical/conjure/wiki/Using-Conjure-programatically-(API)[Using Conjure programatically (API)]
  * https://github.com/Olical/conjure/wiki/Multiple-connections-with-ConjureClientState[Multiple connections with ConjureClientState]
  * https://github.com/Olical/conjure/wiki/Integrating-with-Clay-and-data-visualisation-tools[Integrating with Clay and data visualisation tools]
+* https://github.com/humorless/fennel-fp-neovim[Exploring Fennel and Functional Programming in Neovim]
 
 == Miscellaneous
 
