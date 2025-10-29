@@ -5,7 +5,7 @@ Conjure starts a Python REPL within Neovim when you first open a Python file. Th
 We set `__name__` to `__repl__` which means you can alter your program entry point to include `__repl__` if you wish to execute your software from the REPL as well as the command line.
 
 ```python
-if __name__ == "__main__" or "__repl__":
+if __name__ in {"__main__", "__repl__"}:
 ```
 
 You should be able to evaluate files and forms as you would with other Conjure supported languages.
