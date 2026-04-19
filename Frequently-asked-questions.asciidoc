@@ -25,6 +25,8 @@ Yep! Although what's available isn't documented right now so you'll just have to
 
 Have a look through `fnl/conjure/**.fnl` for what's available, not an awful lot is private so you're more than welcome to hook into function calls at your own risk. There's a chance they could change until I have some sort of stable proxy API.
 
+You can take a look at https://github.com/russtoku/conjurex to get an idea of how this might work. The basic idea is your plugin can load the Conjure modules it needs to use. Of course, when developing your own plugin in Fennel to work with Conjure, you should install and use https://github.com/Olical/nfnl so that your Fennel source will be automatically compiled to Lua when it is saved.
+
 == Why Neovim? Will you ever support Vim?
 
 I'm not a huge fan of VimL despite spending years trying to get semi-decent at it and I think it adds a huge amount of overhead to any Vim based project. I have never felt that I could attempt something ambitious with it because I'll get tangled up in my own code in no time. The syntax and semantics are just not good enough to build complex software, in my opinion.
