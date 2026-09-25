@@ -34,5 +34,6 @@ To use the Scheme client with Chez Scheme you need to set the following command 
 
 ```viml
 let g:conjure#client#scheme#stdio#command = "petite"
-let g:conjure#client#scheme#stdio#prompt_pattern = "> $?"
+let g:conjure#client#scheme#stdio#prompt_pattern = ">+ "
+let g:conjure#client#scheme#stdio#value_prefix_pattern = v:false
 ```
